@@ -192,7 +192,7 @@ function renderDashboard(){
                   :'<span class="ds pending">Pendiente</span>';
     return `<button class="day-card" onclick="startDay('${esc(d.id)}')">
       <span>
-        <span class="dn">${d.numero===0?'Ejemplo':'Día '+esc(d.numero)} · ${esc(d.titulo)}</span>
+        <span class="dn">${esc(d.numero)} · ${esc(d.titulo)}</span>
         <span class="dd">${esc(d.fecha||'')}${d.docente?' · '+esc(d.docente):''} · ${d.preguntas.length} preguntas</span>
       </span>
       ${status}
@@ -253,7 +253,7 @@ function renderQ(){
           <span class="chip tipo">${esc(tipoName[q.t])}</span>
           <span class="chip">${esc(q.c)}</span>
         </div>
-        <span class="folio-num">${currentDay.numero===0?'Ejemplo':'Día '+esc(currentDay.numero)} · Pregunta <b>${idx+1}</b> / ${qs.length}</span>
+        <span class="folio-num">${esc(currentDay.numero)} · Pregunta <b>${idx+1}</b> / ${qs.length}</span>
       </div>
       <p class="howto">${esc(HOWTO[q.t])}</p>
       ${bodyHtml}
@@ -321,7 +321,7 @@ function renderEnd(){
     </div>`:'';
   app.innerHTML=`
     <div class="acta">
-      <h2>Acta · ${currentDay.numero===0?'Tanda de ejemplo':'Día '+esc(currentDay.numero)}</h2>
+      <h2>Acta · ${esc(currentDay.numero)+' · '+esc(currentDay.titulo)}</h2>
       <p class="acta-sub">${esc(currentDay.titulo)}</p>
       <div class="seal"><span class="pct">${pct}%</span><span class="lbl">${score} de ${qs.length}<br>aciertos</span></div>
       <p class="verdict-line">${esc(verdict)}</p>
