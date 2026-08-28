@@ -169,6 +169,10 @@ function days(){return (typeof DIPLOMADO!=='undefined'&&Array.isArray(DIPLOMADO.
 
 /* ── Dashboard ── */
 function renderDashboard(){
+  if(typeof DIPLOMADO==='undefined'){
+    document.getElementById('app').innerHTML='<div class="panel top"><h2>Falta el archivo data.js</h2><p>Esta página necesita el archivo <b>data.js</b> en la misma carpeta. Si estás viendo una previsualización aislada, es normal que aparezca este aviso: sube <b>index.html</b> y <b>data.js</b> juntos a la raíz del repositorio y en GitHub Pages funcionará.</p></div>';
+    return;
+  }
   bar.style.width='0%';
   document.getElementById('site-sub').textContent=(typeof DIPLOMADO!=='undefined'&&DIPLOMADO.subtitulo)||'';
   if(typeof DIPLOMADO!=='undefined'&&DIPLOMADO.fuente) document.getElementById('fuente-link').href=DIPLOMADO.fuente;
@@ -226,7 +230,25 @@ function renderDashboard(){
     <div class="panel">
       <h2>Conocimientos por área</h2>
       ${areaRows}
-    </div>`;
+    </div>
+    ${renderMateriales()}`;
+}
+
+/* ── Materiales del diplomado ── */
+function renderMateriales(){
+  const ms=DIPLOMADO.materiales||[];
+  if(!ms.length) return '';
+  const drive=DIPLOMADO.driveUrl?`<p style="margin-bottom:12px"><a class="primary" style="display:inline-block;text-decoration:none;padding:10px 18px" href="${esc(DIPLOMADO.driveUrl)}" target="_blank" rel="noopener">📁 Abrir carpeta completa en Google Drive</a></p>`:'<p style="margin-bottom:12px;color:var(--gris)">Pega el enlace de tu carpeta de Drive en el campo <b>driveUrl</b> de data.js para tener aquí el botón de acceso directo.</p>';
+  const items=ms.map((m,i)=>`
+    <details style="border:1px solid var(--linea);margin-bottom:6px">
+      <summary style="cursor:pointer;padding:10px 12px;font-weight:600">${esc(m.modulo)} <span style="color:var(--gris);font-weight:400">· ${m.archivos.length} archivo${m.archivos.length===1?'':'s'}</span>${m.url?` · <a href="${esc(m.url)}" target="_blank" rel="noopener">abrir carpeta ↗</a>`:''}</summary>
+      <ul style="list-style:none;padding:4px 12px 10px">${m.archivos.map(a=>`<li style="font-size:.88rem;padding:3px 0;border-top:1px dashed var(--linea)">${esc(a)}</li>`).join('')}</ul>
+    </details>`).join('');
+  return `<div class="panel">
+    <h2>Materiales del diplomado</h2>
+    ${drive}
+    ${items}
+  </div>`;
 }
 
 /* ── Quiz de un día ── */
