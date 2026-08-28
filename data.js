@@ -4816,7 +4816,7 @@ const DIPLOMADO = {
  "materiales": [
   {
    "modulo": "Accin de Tutela",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1ZHcVOd7mJf8fUOk6QTBTEJ94dD9MK8K2",
    "archivos": [
     "Incidente de desacato en la accin de tutela -precongreso Yopal Laura Huertas.pptx",
     "Transcripcio n Laura Huertas Montero.txt",
@@ -4826,7 +4826,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Acto administrativo y control judicial",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1BlK_P29fqs7R5TnyFSTwhH8aSmUg3nVq",
    "archivos": [
     "Control judicial del acto administrativo - ICDP.pptx",
     "Copia de He ctor Santaella. Debates y dilemas en materia de control judicial del acto administrativo.pdf",
@@ -4836,7 +4836,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Aptitudes y competencias",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1k-9PpgRLwYP6S51JZPx6rBLnIwByVU7m",
    "archivos": [
     "Copia de Competencias y aptitudes - Paul Cifuentes.pptx.pdf",
     "Copia de Links de consulta.rtf",
@@ -4846,7 +4846,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Argumentacin jurdica",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1BUXXCIb22ZcKYgfTTFmFkTIrX1x15alh",
    "archivos": [
     "452 modulo argumentacion pj.pdf",
     "Curso-de-Argumentacion-Juridica-Manuel-Atienza.pdf",
@@ -4858,7 +4858,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Aspectos Procesales",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1MywutlDlaYHXHxDUWZntYOc_CNa6mEU3",
    "archivos": [
     "ICDP PROCESAL ADMINISTRATIVO 2026.pptx",
     "Transcripcio n Ricardo Ricardo Ezqueda.txt"
@@ -4866,14 +4866,14 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Aspectos procesales de la responsabilidad del Estado",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/148SdptEHc8xeRcIifIVTPoXGH6UbZA6V",
    "archivos": [
     "Transcripcio n Marti n Bermu dez Mun oz.txt"
    ]
   },
   {
    "modulo": "Bienes y tierras",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1ePuAMjUreCqyB9T7-vpjgxR6g5gZxIxo",
    "archivos": [
     "20260820 DT Bienes y Tierras ICDP Convocatoria 28.pdf",
     "Transcripcio n Jaime Gusto Correa.txt"
@@ -4881,7 +4881,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Competencias aptitudes y o habilidades 1",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/170M6xvNHYEv0Ag4NKgxuIJhgHY1ffP3m",
    "archivos": [
     "ESTRUCTURAS DE PRUEBAS EN CONCURSOS 22 AGOSTO 2026.pdf",
     "FORMATO MODELO DE PRUEBAS DE JUICIO SITUACIONAL PJS.docx",
@@ -4894,7 +4894,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Competencias aptitudes y o habilidades 2",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/170M6xvNHYEv0Ag4NKgxuIJhgHY1ffP3m",
    "archivos": [
     "ESTRUCTURAS DE PRUEBAS EN CONCURSOS 22 AGOSTO 2026.pdf",
     "FORMATO MODELO DE PRUEBAS DE JUICIO SITUACIONAL PJS.docx",
@@ -4907,7 +4907,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Competencias aptitudes y o habilidades 3",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/170M6xvNHYEv0Ag4NKgxuIJhgHY1ffP3m",
    "archivos": [
     "ESTRUCTURAS DE PRUEBAS EN CONCURSOS 22 AGOSTO 2026.pdf",
     "FORMATO MODELO DE PRUEBAS DE JUICIO SITUACIONAL PJS.docx",
@@ -4920,7 +4920,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Consejo Seccionales de la Judicatura",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1afXZ1GvenTE_MbXep8j6WdpKmPecZ4bu",
    "archivos": [
     "Microcurr culo CONSEJO SECCIONAL DE LA JUDICATURA ajustado jul 14 2026.pdf",
     "Transcripcio n De bora Guerra.rtf"
@@ -4928,7 +4928,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Contrato estatal y controversias contractuales Derecho electoral",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1Joc1tRCMuu6gyekPWL63QEUuTOIcpDA1",
    "archivos": [
     "FalloAMerlanoNulidad.pdf",
     "Lecturas.rtf",
@@ -4938,12 +4938,12 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Datos Diplomado Convocatoria No. 28",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1aq8wjjF4oSXOza1mQR9L95MunwxMRsdj",
    "archivos": []
   },
   {
    "modulo": "Derecho Constitucional",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1rAdIpoHys2eQVxL0k2XJrUL8qWjpuE97",
    "archivos": [
     "Copia de Derecho Constitucional 2026 - Edgar Andre s Quiroga Natale.pdf",
     "Copia de Portada Libro Derecho y Justicia Constitucional 2024 - Edgar Andre s Quiroga Natale 1 .pdf",
@@ -4955,7 +4955,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Derecho Laboral Colectivo",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1BgACG8-LfZiaSusjpcbOtpwbnzvWIYyp",
    "archivos": [
     "Derecho Laboral Colectivo Unificado 4 horas.pptx",
     "Derecho laboral colectivo.pptx",
@@ -4965,7 +4965,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Derecho Laboral Individual",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1W2PbN6ktR-_WxFP4fvE-hi7Y4427t6Lm",
    "archivos": [
     "Pla Rodriguez Americo - Los principios del derecho del trabajo.pdf",
     "Presentacio n CONVOCATORIA 28. Derecho Laboral Individual.pptx",
@@ -4978,7 +4978,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Derecho Penal General",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1KgcceOE5u6aea1sgf-ulc4Q-cdxF_1K_",
    "archivos": [
     "CASO 1.pdf",
     "Transcripcio n Jose Mari a Pela ez.rtf"
@@ -4986,7 +4986,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Derecho de infancia y adolescencia",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1ePg0oQ21wK2fqrc7cDE8CJ3TgCAglqX7",
    "archivos": [
     "Bibliografi a sobre derechos de la nin ez.rtf",
     "Proceso Administrativo de Restablecimiento de Derechos.pdf",
@@ -4995,7 +4995,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Enfoques Diferenciales Derechos humanos",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1uxBvMkKfKt6i9VrwS1AfLI9oOUfwnB0_",
    "archivos": [
     "CASO BEDOYA LIMA Y OTRA VS. COLOMBIA.pdf",
     "Clase de Derechos Humanos.pptx",
@@ -5013,7 +5013,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Extincin de dominio",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1KTuU2Ns1e6MYcoOy_RJfz9KYCg4xaAnV",
    "archivos": [
     "Capacitacion Extincion Dominio Convocatoria 28 2.pptx",
     "Transcripcio n Juan Camilo Pa ez.rtf"
@@ -5021,7 +5021,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Filosofa del Derecho",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1NZlU5wnzHkjbAiv1jnMpSjucivu0htmA",
    "archivos": [
     "FILOSOF A DEL DERECHO - ICDP.pptx",
     "Rbrica ICDP.pdf",
@@ -5031,7 +5031,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Justicia y Paz",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/15FpYJA4iATAH8JSbWS6xyZIwclJrVeR0",
    "archivos": [
     "JUSTICIA Y PAZ. ICDP 2026.pdf",
     "Transcripcio n Carlos Andre s Pe rez .rtf"
@@ -5039,7 +5039,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Ley 2213 de 2022",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1Tfmj11oULcxpu3umBNCBtEiICePne21D",
    "archivos": [
     "Ley 2213 de 2022.pdf",
     "Transcripcio n Nattan Nisimblat Murillo.txt"
@@ -5047,7 +5047,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Ley Estatutaria de Administracin de Justicia",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1BUXXCIb22ZcKYgfTTFmFkTIrX1x15alh",
    "archivos": [
     "452 modulo argumentacion pj.pdf",
     "Curso-de-Argumentacion-Juridica-Manuel-Atienza.pdf",
@@ -5059,7 +5059,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Obligaciones y contratos",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1TjSze-u405NyCc5TxDYf3XJ92m5pTpTO",
    "archivos": [
     "Transcripcio n Daniel Ricardo Sarmiento.rtf",
     "libros-derecho-abierto-uniandes 1 .pdf"
@@ -5067,7 +5067,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Proceso Laboral",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/19A7Y4Q6vwVb3YJIwacvxCU_R1OeSLjOU",
    "archivos": [
     "Links de Consulta.rtf",
     "Samir Alberto Bonett Ortiz - Proceso laboral 24.07.26.docx",
@@ -5076,7 +5076,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Proceso Penal",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1hbL-W6thGYgx2HtqLUemcT-q06Ff-Vo4",
    "archivos": [
     "CARTILLA ESTRUCTURA DEL PROCESO.pdf",
     "CARTILLA PPIO OPORTUNIDAD.pdf",
@@ -5087,7 +5087,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Responsabilidad Civil",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1ecCHg6GGwJcl9VsIgTkAqhkQuLud63tI",
    "archivos": [
     "Libro DanS os.pdf",
     "PPT Clase ICDP Agosto 2026.pptx",
@@ -5098,7 +5098,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Responsabilidad del Estado",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1BWrZwwBEOisXjkmHQGwshF-3d9Lbgn7M",
    "archivos": [
     "15001-23-31-000-2000-03838-01 19146 .pdf",
     "2019-00169-01 Tutela Unificacio n Privacio n de la Libertad copia.pdf",
@@ -5148,7 +5148,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Seguridad Social",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1Nz3_kkCIDSOaZnCTwtn2O6Pud4X4Flwb",
    "archivos": [
     "Presentacion Principios Ley 100.pptx",
     "Transcripcio n Carlos Adolfo Prieto Monroy.txt",
@@ -5157,7 +5157,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Sociedades",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1l_ysGzUOTxxUozMb8SnT27L0sG0g_SxQ",
    "archivos": [
     "Ley 222 de 1995.pdf",
     "Transcripcio n Omar Ca rdenas Caicedo.txt"
@@ -5165,7 +5165,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Teora General de la Prueba",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/19DVAcY8i1TvOALDSIii_ISUwOLfYLjG7",
    "archivos": [
     "ICDP DIPLOMADO CONVOCATORIA RJ - TEORI A GENERAL DE LA PRUEBA.pdf",
     "Transcripcio n Ulises Canosa Sua rez.txt"
@@ -5173,7 +5173,7 @@ const DIPLOMADO = {
   },
   {
    "modulo": "Teora General del Proceso",
-   "url": "",
+   "url": "https://drive.google.com/drive/folders/1mzIrvzVR8kE3uDEbkF3CpFKTI9n1j7jH",
    "archivos": [
     "260715 Teori a general del proceso - Aspectos clave Curso jueces y magistrados .pdf",
     "Links de consulta.txt",
@@ -5181,5 +5181,5 @@ const DIPLOMADO = {
    ]
   }
  ],
- "driveUrl": ""
+ "driveUrl": "https://drive.google.com/drive/folders/1aq8wjjF4oSXOza1mQR9L95MunwxMRsdj"
 };

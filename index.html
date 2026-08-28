@@ -16,7 +16,13 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--papel);color:var(--tinta);font-family:var(--body);line-height:1.55;min-height:100vh;
     background-image:repeating-linear-gradient(0deg, transparent, transparent 34px, rgba(31,45,61,.025) 34px, rgba(31,45,61,.025) 35px)}
-  .wrap{max-width:820px;margin:0 auto;padding:0 20px 80px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px 80px}
+  .quizwrap{max-width:840px;margin:0 auto}
+  .sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px;margin-top:10px}
+  .tema-block{margin-bottom:26px}
+  .tema-head{font-family:var(--display);font-size:1.18rem;font-weight:600;margin:0 0 2px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .tema-head .tnum{background:var(--tinta);color:#fff;font-family:var(--body);font-size:.74rem;font-weight:700;letter-spacing:.06em;padding:2px 9px;border-radius:3px}
+  .tema-head .tcount{color:var(--gris);font-size:.8rem;font-weight:400}
   .progress-rail{position:sticky;top:0;z-index:10;height:5px;background:var(--carpeta)}
   .progress-fill{height:100%;width:0%;background:var(--sello);transition:width .35s ease}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -167,6 +173,55 @@ function esc(s){const d=document.createElement('div');d.textContent=String(s==nu
 function optionSet(q){return q.t===2?OPTS_II:q.t===3?OPTS_III:q.o}
 function days(){return (typeof DIPLOMADO!=='undefined'&&Array.isArray(DIPLOMADO.dias))?DIPLOMADO.dias:[]}
 
+/* Etiqueta corta para una subsección (quita "(ICDP)" y colas de módulos) */
+function shortLabel(c){return String(c||'').replace(/\s*\(ICDP\)\s*$/,'').replace(/\s*·\s*módulos ICDP.*$/i,'').trim();}
+/* Base de la etiqueta: el texto antes del " · " (sin el nombre del docente) */
+function baseLabel(c){return shortLabel(c).split(' · ')[0].trim();}
+/* Título de una sección a partir de las bases distintas que contiene */
+function secTitle(bases){
+  const u=[...new Set(bases)];
+  if(u.length<=2) return u.join(' · ');
+  return u.slice(0,2).join(' · ')+' · +'+(u.length-2);
+}
+
+/* Expande cada tema en secciones de MÁXIMO 20 preguntas. Empaca los
+   submódulos pequeños juntos hasta llenar 20 (sin tarjetas diminutas) y
+   parte en "Parte k/K" cualquier submódulo que supere 20. Cada sección es
+   una tarjeta jugable con su propio id y progreso. */
+const MAX_SEC=20;
+function sections(){
+  const out=[];
+  days().forEach(t=>{
+    const order=[], groups={};
+    (t.preguntas||[]).forEach(q=>{const k=q.c||t.titulo; if(!groups[k]){groups[k]=[];order.push(k);} groups[k].push(q);});
+    const raw=[]; // secciones crudas: {preguntas, bases:[], part, parts}
+    let buf=[], bufBases=[];
+    const flush=()=>{ if(buf.length){raw.push({preguntas:buf,bases:bufBases.slice(),part:0,parts:1}); buf=[];bufBases=[];} };
+    order.forEach(k=>{
+      const arr=groups[k];
+      if(arr.length>MAX_SEC){
+        flush();
+        const K=Math.ceil(arr.length/MAX_SEC);
+        for(let i=0;i<K;i++) raw.push({preguntas:arr.slice(i*MAX_SEC,(i+1)*MAX_SEC),bases:[baseLabel(k)],part:i+1,parts:K});
+        return;
+      }
+      if(buf.length+arr.length>MAX_SEC) flush();
+      buf.push(...arr); bufBases.push(baseLabel(k));
+    });
+    flush();
+    raw.forEach((s,i)=>{
+      out.push({
+        id:t.id+'-'+(i+1),
+        temaNum:t.numero, temaTit:t.titulo,
+        numero:t.numero,
+        titulo:secTitle(s.bases)+(s.parts>1?(' · Parte '+s.part+'/'+s.parts):''),
+        preguntas:s.preguntas
+      });
+    });
+  });
+  return out;
+}
+
 /* ── Dashboard ── */
 function renderDashboard(){
   if(typeof DIPLOMADO==='undefined'){
@@ -177,10 +232,10 @@ function renderDashboard(){
   document.getElementById('site-sub').textContent=(typeof DIPLOMADO!=='undefined'&&DIPLOMADO.subtitulo)||'';
   if(typeof DIPLOMADO!=='undefined'&&DIPLOMADO.fuente) document.getElementById('fuente-link').href=DIPLOMADO.fuente;
 
-  const p=getProgress(), ds=days();
-  /* estadísticas globales */
+  const p=getProgress(), secs=sections();
+  /* estadísticas globales (por sección) */
   let done=0, sumOk=0, sumTot=0; const areas={};
-  ds.forEach(d=>{
+  secs.forEach(d=>{
     const r=p[d.id];
     if(r){done++;sumOk+=r.score;sumTot+=r.total;
       Object.entries(r.byArea||{}).forEach(([a,v])=>{
@@ -190,17 +245,31 @@ function renderDashboard(){
   });
   const pctGlobal=sumTot?Math.round(sumOk/sumTot*100):0;
 
-  const dayCards=ds.length?ds.map(d=>{
-    const r=p[d.id];
-    const status=r?`<span class="ds done">✔ ${r.score}/${r.total} · ${Math.round(r.score/r.total*100)}%</span>`
-                  :'<span class="ds pending">Pendiente</span>';
-    return `<button class="day-card" onclick="startDay('${esc(d.id)}')">
-      <span>
-        <span class="dn">${esc(d.numero)} · ${esc(d.titulo)}</span>
-        <span class="dd">${esc(d.fecha||'')}${d.docente?' · '+esc(d.docente):''} · ${d.preguntas.length} preguntas</span>
-      </span>
-      ${status}
-    </button>`;
+  /* agrupar secciones por tema para mostrarlas en bloques */
+  const porTema=[]; const idxTema={};
+  secs.forEach(s=>{
+    if(idxTema[s.temaNum]===undefined){idxTema[s.temaNum]=porTema.length;porTema.push({num:s.temaNum,tit:s.temaTit,secs:[]});}
+    porTema[idxTema[s.temaNum]].secs.push(s);
+  });
+
+  const dayCards=secs.length?porTema.map(tm=>{
+    const tot=tm.secs.reduce((a,s)=>a+s.preguntas.length,0);
+    const cards=tm.secs.map(d=>{
+      const r=p[d.id];
+      const status=r?`<span class="ds done">✔ ${r.score}/${r.total} · ${Math.round(r.score/r.total*100)}%</span>`
+                    :'<span class="ds pending">Pendiente</span>';
+      return `<button class="day-card" onclick="startDay('${esc(d.id)}')">
+        <span>
+          <span class="dn">${esc(d.titulo)}</span>
+          <span class="dd">${d.preguntas.length} preguntas</span>
+        </span>
+        ${status}
+      </button>`;
+    }).join('');
+    return `<div class="tema-block">
+      <div class="tema-head"><span class="tnum">${esc(tm.num)}</span> ${esc(tm.tit)} <span class="tcount">· ${tot} preguntas · ${tm.secs.length} sección${tm.secs.length===1?'':'es'}</span></div>
+      <div class="sec-grid">${cards}</div>
+    </div>`;
   }).join(''):'<p class="empty">Aún no hay tandas cargadas. Agrega el primer día en data.js.</p>';
 
   const areaEntries=Object.entries(areas).sort((x,y)=>(x[1].ok/x[1].tot)-(y[1].ok/y[1].tot));
@@ -215,16 +284,16 @@ function renderDashboard(){
     <div class="panel top">
       <h2>Panel de avance</h2>
       <div class="stat-grid">
-        <div class="stat"><span class="v">${ds.length}</span><span class="k">Tandas cargadas</span></div>
-        <div class="stat"><span class="v">${done}</span><span class="k">Tandas resueltas</span></div>
+        <div class="stat"><span class="v">${secs.length}</span><span class="k">Secciones</span></div>
+        <div class="stat"><span class="v">${done}</span><span class="k">Secciones resueltas</span></div>
         <div class="stat"><span class="v">${sumTot?sumOk+'/'+sumTot:'—'}</span><span class="k">Aciertos acumulados</span></div>
         <div class="stat"><span class="v">${sumTot?pctGlobal+'%':'—'}</span><span class="k">Desempeño global</span></div>
       </div>
       ${weakList.length?`<p style="margin-top:10px"><span class="weak-note">Prioriza el repaso de:</span> ${weakList.map(esc).join(' · ')}</p>`:''}
     </div>
     <div class="panel">
-      <h2>Tandas del diplomado</h2>
-      <p style="margin-bottom:12px;color:var(--gris)">Cada día de clase se convierte en una tanda de preguntas con metodología PGN. La más reciente aparece primero.</p>
+      <h2>Simulacros por tema</h2>
+      <p style="margin-bottom:12px;color:var(--gris)">Cada tema está dividido en secciones de máximo 20 preguntas, agrupadas por submódulo del diplomado. Toca una sección para resolverla con metodología PGN.</p>
       ${dayCards}
     </div>
     <div class="panel">
@@ -238,7 +307,12 @@ function renderDashboard(){
 function renderMateriales(){
   const ms=DIPLOMADO.materiales||[];
   if(!ms.length) return '';
-  const drive=DIPLOMADO.driveUrl?`<p style="margin-bottom:12px"><a class="primary" style="display:inline-block;text-decoration:none;padding:10px 18px" href="${esc(DIPLOMADO.driveUrl)}" target="_blank" rel="noopener">📁 Abrir carpeta completa en Google Drive</a></p>`:'<p style="margin-bottom:12px;color:var(--gris)">Pega el enlace de tu carpeta de Drive en el campo <b>driveUrl</b> de data.js para tener aquí el botón de acceso directo.</p>';
+  const anyUrl=ms.some(m=>m.url);
+  const drive=DIPLOMADO.driveUrl
+    ?`<p style="margin-bottom:12px"><a class="primary" style="display:inline-block;text-decoration:none;padding:10px 18px" href="${esc(DIPLOMADO.driveUrl)}" target="_blank" rel="noopener">📁 Abrir carpeta general en Google Drive</a></p>`
+    :(anyUrl
+      ?'<p style="margin-bottom:12px;color:var(--gris)">Cada módulo abre su carpeta de Google Drive. Toca «abrir carpeta ↗».</p>'
+      :'<p style="margin-bottom:12px;color:var(--gris)">Pega el enlace de tu carpeta de Drive en el campo <b>driveUrl</b> de data.js para tener aquí el botón de acceso directo.</p>');
   const items=ms.map((m,i)=>`
     <details style="border:1px solid var(--linea);margin-bottom:6px">
       <summary style="cursor:pointer;padding:10px 12px;font-weight:600">${esc(m.modulo)} <span style="color:var(--gris);font-weight:400">· ${m.archivos.length} archivo${m.archivos.length===1?'':'s'}</span>${m.url?` · <a href="${esc(m.url)}" target="_blank" rel="noopener">abrir carpeta ↗</a>`:''}</summary>
@@ -253,7 +327,7 @@ function renderMateriales(){
 
 /* ── Quiz de un día ── */
 function startDay(id){
-  currentDay=days().find(d=>String(d.id)===String(id));
+  currentDay=sections().find(d=>String(d.id)===String(id));
   if(!currentDay)return;
   idx=0;score=0;results=[];areaTally={};answered=false;
   renderQ();window.scrollTo({top:0});
@@ -269,13 +343,14 @@ function renderQ(){
   else{bodyHtml=`<div class="ar-block"><span class="lbl">Afirmación</span><p class="claim">${esc(q.af)}</p><p class="porque">PORQUE</p><span class="lbl">Razón</span><p class="claim">${esc(q.rz)}</p></div>`}
   const opts=optionSet(q);
   app.innerHTML=`
+   <div class="quizwrap">
     <div class="folio">
       <div class="folio-head">
         <div class="chips">
           <span class="chip tipo">${esc(tipoName[q.t])}</span>
           <span class="chip">${esc(q.c)}</span>
         </div>
-        <span class="folio-num">${esc(currentDay.numero)} · Pregunta <b>${idx+1}</b> / ${qs.length}</span>
+        <span class="folio-num">${esc(currentDay.numero)} · ${esc(currentDay.titulo)} · Pregunta <b>${idx+1}</b> / ${qs.length}</span>
       </div>
       <p class="howto">${esc(HOWTO[q.t])}</p>
       ${bodyHtml}
@@ -287,7 +362,8 @@ function renderQ(){
         <span class="score-live">Aciertos: ${score} / ${idx}</span>
         <span id="nextholder"></span>
       </div>
-    </div>`;
+    </div>
+   </div>`;
 }
 
 function answer(i){
@@ -342,9 +418,10 @@ function renderEnd(){
       return `<div class="review-item"><div class="rq">P${r.i+1} (${tipoName[q.t].split(' ·')[0]}) · ${esc(head)}</div><div class="ra">Clave (${letters[q.a]}): ${esc(opts[q.a])} — <i>${esc(q.b)}</i></div></div>`}).join('')}
     </div>`:'';
   app.innerHTML=`
+   <div class="quizwrap">
     <div class="acta">
       <h2>Acta · ${esc(currentDay.numero)+' · '+esc(currentDay.titulo)}</h2>
-      <p class="acta-sub">${esc(currentDay.titulo)}</p>
+      <p class="acta-sub">${esc(currentDay.temaTit||'')}</p>
       <div class="seal"><span class="pct">${pct}%</span><span class="lbl">${score} de ${qs.length}<br>aciertos</span></div>
       <p class="verdict-line">${esc(verdict)}</p>
       <h3 class="split-title">Desempeño por componente</h3>
@@ -352,9 +429,10 @@ function renderEnd(){
       ${review}
       <div class="center">
         <button class="primary" onclick="renderDashboard();window.scrollTo({top:0})">Volver al panel</button>
-        <button class="ghost" onclick="startDay('${esc(currentDay.id)}')">Repetir tanda</button>
+        <button class="ghost" onclick="startDay('${esc(currentDay.id)}')">Repetir sección</button>
       </div>
-    </div>`;
+    </div>
+   </div>`;
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
