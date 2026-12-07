@@ -12,7 +12,6 @@
     --tinta:#1F2D3D; --papel:#F4F6F5; --carpeta:#E9EDEA; --sello:#9E2B25;
     --oro:#8C6D1F; --gold-soft:#F3E9D6; --gris:#5C6670; --ok:#2E6B45; --linea:#C9D0CC;
     --font-head:'Fraunces',Georgia,serif; --font-body:'Inter','Segoe UI',system-ui,sans-serif;
-    /* alias usados por estilos en línea del JS */
     --text:#1F2D3D; --text-dim:#5C6670; --correct:#2E6B45; --incorrect:#9E2B25;
     color-scheme:light;
   }
@@ -29,32 +28,27 @@
   a{color:var(--sello);text-decoration:none;font-weight:600}
   a:hover{text-decoration:underline}
   .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gris);font-weight:600}
-  .lede{color:var(--gris);font-size:.93rem;max-width:66ch;margin-top:10px}
-
-  /* Masthead */
+  .lede{color:var(--gris);font-size:.93rem;max-width:68ch;margin-top:10px}
   .topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;
     padding:40px 0 20px;border-bottom:3px double var(--tinta);margin-bottom:22px}
 
-  /* Chips / filtros de pista */
   .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--linea);background:#fff;
-    border-radius:999px;padding:6px 14px;font-size:.78rem;color:var(--gris);cursor:pointer;font-family:var(--font-body);font-weight:600}
-  .pill:hover{border-color:var(--tinta);color:var(--tinta)}
-  .pill-active{border-color:var(--tinta);background:var(--tinta);color:#fff}
+    border-radius:999px;padding:7px 15px;font-size:.78rem;color:var(--gris);cursor:pointer;font-family:var(--font-body);font-weight:600}
+  .pill:hover{filter:brightness(.97)}
   .tracks{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 
-  .disclaimer{margin-top:22px;border:1px solid var(--linea);background:#fff;border-radius:8px;
-    padding:15px 17px;font-size:.84rem;color:var(--gris);line-height:1.7}
-  .disclaimer b{color:var(--tinta)}
+  .secthead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:30px 0 4px;padding:4px 0 4px 13px;
+    border-left:5px solid var(--tinta);font-family:var(--font-head);font-size:1.22rem;font-weight:600}
+  .secthead .st-sub{font-family:var(--font-body);font-size:.8rem;color:var(--gris);font-weight:500}
 
-  /* Rejilla de categorías */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:24px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}
   .card{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:18px;cursor:pointer;
     display:flex;flex-direction:column;gap:9px;min-width:0;transition:border-color .15s,transform .1s;border-top:4px solid var(--tinta)}
-  .card:hover{border-color:var(--tinta);transform:translateY(-2px)}
-  .card .tag{font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--oro);
-    border:1px solid var(--oro);display:inline-block;padding:3px 9px;border-radius:999px;width:fit-content}
-  .card h3{font-size:1.08rem}
-  .card p{color:var(--gris);font-size:.85rem;line-height:1.5}
+  .card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(31,45,61,.08)}
+  .card .tag{font-size:.63rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:#fff;
+    display:inline-block;padding:3px 10px;border-radius:999px;width:fit-content}
+  .card h3{font-size:1.06rem}
+  .card p{color:var(--gris);font-size:.84rem;line-height:1.5}
   .card .meta{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;color:var(--gris);
     margin-top:auto;padding-top:9px;border-top:1px dashed var(--linea)}
 
@@ -62,49 +56,59 @@
     margin:4px 0 16px;background:none;border:none;font-family:inherit;padding:0;font-weight:600}
   .back:hover{color:var(--sello)}
 
-  /* Lista de tandas */
-  .tandalist{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+  .material{border:1px solid var(--linea);border-left:5px solid var(--tinta);background:#fff;border-radius:9px;
+    padding:17px 19px;margin:18px 0 22px}
+  .material h3{font-family:var(--font-head);font-size:1.08rem;margin-bottom:4px}
+  .material ul{list-style:none;margin:8px 0 0;padding:0}
+  .material li{font-size:.86rem;color:var(--tinta);padding:7px 0 7px 20px;position:relative;border-bottom:1px dashed var(--carpeta);line-height:1.5}
+  .material li:last-child{border-bottom:none}
+  .material li::before{content:"\00a7";position:absolute;left:0;color:var(--oro);font-weight:700}
+
+  .tandalist{display:flex;flex-direction:column;gap:10px;margin-top:6px}
   .tandarow{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--linea);
     background:#fff;border-radius:9px;padding:15px 17px;min-width:0}
-  .tandarow .info{min-width:0}
   .tandarow h3{font-family:var(--font-head);font-size:1.05rem}
   .tandarow .score{font-size:.78rem;color:var(--gris);margin-top:3px}
   .score b{color:var(--ok)}
 
-  /* Botones */
-  .btn{font-family:var(--font-body);font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;
+  .btn{font-family:var(--font-body);font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
     border:none;border-radius:7px;padding:11px 20px;cursor:pointer;background:var(--tinta);color:#fff;white-space:nowrap}
-  .btn:hover{background:#2c4058}
-  .btn.ghost{background:transparent;color:var(--tinta);border:1px solid var(--tinta)}
-  .btn.ghost:hover{background:var(--carpeta)}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent!important;color:var(--tinta);border:1px solid var(--tinta)}
+  .btn.ghost:hover{background:var(--carpeta)!important;filter:none}
   .btn.small{padding:8px 14px;font-size:.72rem}
   .btn:disabled{opacity:.45;cursor:not-allowed}
   .btn:focus-visible,.opt:focus-visible,.pill:focus-visible{outline:3px solid var(--sello);outline-offset:2px}
 
-  /* Barra de progreso */
   .progressbar{position:sticky;top:0;z-index:5;background:var(--papel);padding:12px 0 10px;margin-bottom:6px}
   .progressbar .track{height:6px;border-radius:999px;background:var(--carpeta);overflow:hidden}
   .progressbar .fill{height:100%;background:var(--sello);border-radius:999px;transition:width .25s}
   .progressbar .row{display:flex;justify-content:space-between;font-size:.78rem;color:var(--gris);margin-top:7px}
 
-  /* Tarjeta de pregunta (folio) */
   .qcard{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:26px;margin-top:14px}
   .qcard .qtext{font-family:var(--font-head);font-size:1.22rem;font-weight:500;line-height:1.42;margin-bottom:18px}
   .opt{display:block;width:100%;text-align:left;border:1px solid var(--linea);background:var(--papel);color:var(--tinta);
     border-radius:9px;padding:13px 16px;margin-bottom:9px;cursor:pointer;font-family:inherit;font-size:.93rem;line-height:1.45}
   .opt:hover:not(:disabled){border-color:var(--tinta);background:#fff}
-  .opt.selected{border-color:var(--tinta);box-shadow:inset 0 0 0 1px var(--tinta)}
   .opt.correct{background:#EDF4EF;border-color:var(--ok);color:var(--tinta)}
   .opt.incorrect{background:#F8EDEC;border-color:var(--sello);color:var(--tinta)}
   .opt:disabled{cursor:default}
   .explain{margin-top:14px;padding:14px 16px;border-radius:9px;background:var(--gold-soft);
     border:1px solid var(--oro);border-left-width:4px;font-size:.87rem;color:var(--tinta);line-height:1.6}
   .explain b{color:var(--oro)}
-  .qfooter{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+  .qfooter{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
 
-  /* Resultados (acta) */
-  .results{text-align:center;margin:30px auto 0}
+  .ruta{margin-top:12px;padding:12px 15px;border-radius:9px;font-size:.85rem;line-height:1.55}
+  .ruta.ok{background:#EDF4EF;border:1px solid var(--ok);border-left-width:4px}
+  .ruta.bad{background:#F8EDEC;border:1px solid var(--sello);border-left-width:4px}
+  .ruta .rt-lbl{font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:.66rem;display:block;margin-bottom:5px}
+  .ruta.ok .rt-lbl{color:var(--ok)} .ruta.bad .rt-lbl{color:var(--sello)}
+  .norm{display:inline-block;background:#fff;border:1px solid var(--linea);border-radius:6px;padding:3px 8px;margin:4px 5px 0 0;font-size:.77rem;color:var(--tinta);font-weight:500}
+
+  .results{text-align:center;margin:28px auto 0}
   .scorebig{font-family:var(--font-head);font-size:3.1rem;font-weight:700;color:var(--sello);line-height:1}
+  .routepanel{text-align:left;border:1px solid var(--linea);border-top:5px solid var(--oro);background:#fff;border-radius:11px;padding:19px 21px;margin:24px auto 0}
+  .routepanel h3{font-family:var(--font-head);font-size:1.18rem;margin-bottom:6px}
   .reviewlist{text-align:left;margin-top:26px;display:flex;flex-direction:column;gap:10px}
   .reviewitem{border:1px solid var(--linea);border-radius:10px;padding:15px 17px;background:#fff;border-left:4px solid var(--linea)}
   .reviewitem .status{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
@@ -112,14 +116,14 @@
   .reviewitem.bad{border-left-color:var(--sello)} .reviewitem.bad .status{color:var(--sello)}
   .footer-actions{display:flex;justify-content:center;gap:10px;margin-top:24px;flex-wrap:wrap}
 
-  footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--linea);color:var(--gris);font-size:.76rem;
-    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .disclaimer{margin-top:26px;border:1px solid var(--linea);background:#fff;border-radius:8px;padding:15px 17px;font-size:.84rem;color:var(--gris);line-height:1.7}
+  .disclaimer b{color:var(--tinta)}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--linea);color:var(--gris);font-size:.76rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
-
 <script>
 const CATEGORIES = [
 {id:"comunes", name:"Competencias comunes a todos los cargos", tag:"Transversal", track:"procuraduria", desc:"Constitución Política, estructura de la PGN, función pública y ética del servidor público.",
@@ -623,244 +627,374 @@ const CATEGORIES = [
 ];
 
 
-const LS_KEY = "merito2026_scores_v1";
-function loadScores(){ try{ return JSON.parse(localStorage.getItem(LS_KEY)) || {}; }catch(e){ return {}; } }
-function saveScore(catId, tandaId, score, total){
-  try{
-    const data = loadScores();
-    const key = catId+"/"+tandaId;
-    const prevBest = (data[key] && data[key].best) || 0;
-    data[key] = { best: Math.max(prevBest, score), total, last: score, at: Date.now() };
-    localStorage.setItem(LS_KEY, JSON.stringify(data));
-  }catch(e){}
-}
-function getScore(catId, tandaId){
-  const data = loadScores();
-  return data[catId+"/"+tandaId];
-}
+/* ===== metadatos de color y agrupación ===== */
+const TRACK = {
+  procuraduria:{label:"Procuraduría 2026", color:"#5a4a7a", desc:"Secciones propias del concurso de la Procuraduría General de la Nación (Mérito Construyendo Excelencia 2026)."},
+  rama:{label:"Convocatoria 28 · Rama Judicial", color:"#26506e", desc:"Secciones propias de la Convocatoria 28 de la Rama Judicial."}
+};
+const CAT_COLOR = {
+  comunes:"#5a4a7a", procjud:"#5a4a7a", asesor:"#5a4a7a",
+  organizacion_judicial:"#26506e",
+  civil:"#8C6D1F", penal:"#8a2f2a", laboral:"#2E6B45", familia:"#b0572f",
+  constitucional:"#2f6f9e", teoria_proceso:"#4a4a4a", procesal_civil:"#2f6f6a",
+  administrativo:"#7a5a9e", penal_transicional:"#6e3a52"
+};
+const MATERIAL = {
+  comunes:[
+    {t:"Constitución Política: arts. 118, 209, 275 y 277"},
+    {t:"Decreto Ley 262 de 2000 — estructura, organización y carrera de la PGN"},
+    {t:"Decretos 263, 264 y 265 de 2000 — requisitos, nomenclatura y planta"},
+    {t:"Ley 1952 de 2019 y Ley 2094 de 2021 — Código General Disciplinario"},
+    {t:"Portal oficial del concurso", u:"https://meritoconstruyendoexcelencia.com.co"}
+  ],
+  procjud:[
+    {t:"Decreto Ley 262 de 2000 — funciones de los agentes del Ministerio Público"},
+    {t:"CPACA (Ley 1437 de 2011) — intervención del MP en lo contencioso administrativo"},
+    {t:"CGP (Ley 1564 de 2012) — intervención del MP"},
+    {t:"Ley 906 de 2004 — MP en el proceso penal"},
+    {t:"Manual Específico de Funciones de la PGN"}
+  ],
+  asesor:[
+    {t:"Decreto Ley 262 de 2000 — nivel asesor en la estructura de la PGN"},
+    {t:"Decreto 263 de 2000 — requisitos del nivel asesor"},
+    {t:"Decreto 265 de 2000 — planta y asignaciones"},
+    {t:"Manual Específico de Funciones de la PGN"}
+  ],
+  organizacion_judicial:[
+    {t:"Ley 270 de 1996 — Estatutaria de la Administración de Justicia"},
+    {t:"Reformas: Ley 1285 de 2009 y Ley 2430 de 2024"},
+    {t:"Acto Legislativo 02 de 2015 — Comisión Nacional de Disciplina Judicial"},
+    {t:"Ley 2213 de 2022 — actuaciones judiciales por medios virtuales"},
+    {t:"Biblioteca Virtual EJRLB", u:"https://escuelajudicial.ramajudicial.gov.co/biblioteca"}
+  ],
+  civil:[
+    {t:"Código Civil (Ley 57 de 1887)"},
+    {t:"Ley 1258 de 2008 (S.A.S.) y Ley 222 de 1995"},
+    {t:"Ley 160 de 1994 — baldíos y Unidad Agrícola Familiar"},
+    {t:"Ley 1996 de 2019 — capacidad legal"},
+    {t:"Biblioteca EJRLB — Civil, Agraria y Comercial", u:"https://escuelajudicial.ramajudicial.gov.co/libros-biblioteca/85"}
+  ],
+  penal:[
+    {t:"Código Penal (Ley 599 de 2000)"},
+    {t:"Código de Procedimiento Penal (Ley 906 de 2004)"},
+    {t:"Biblioteca EJRLB", u:"https://escuelajudicial.ramajudicial.gov.co/biblioteca"}
+  ],
+  laboral:[
+    {t:"Código Sustantivo del Trabajo"},
+    {t:"Ley 100 de 1993 (seguridad social) y Ley 2381 de 2024 (reforma pensional)"},
+    {t:"Ley 2466 de 2025 (reforma laboral) y Ley 2452 de 2025 (CPTSS)"},
+    {t:"Ley 2101 de 2021 (jornada) y Ley 1010 de 2006 (acoso laboral)"},
+    {t:"Biblioteca EJRLB — Trabajo y Seguridad Social", u:"https://escuelajudicial.ramajudicial.gov.co/libros-biblioteca/62"}
+  ],
+  familia:[
+    {t:"Ley 1098 de 2006 — Infancia y Adolescencia"},
+    {t:"Ley 54 de 1990 y Ley 979 de 2005 — unión marital de hecho"},
+    {t:"Ley 1996 de 2019 — capacidad legal y apoyos"},
+    {t:"Ley 294 de 1996, 575 de 2000 y 1257 de 2008 — violencia intrafamiliar"},
+    {t:"Biblioteca EJRLB — área Familia", u:"https://escuelajudicial.ramajudicial.gov.co/libros-biblioteca/63"}
+  ],
+  constitucional:[
+    {t:"Constitución Política de Colombia"},
+    {t:"Decreto 2591 de 1991 — acción de tutela"},
+    {t:"Sentencia C-590 de 2005 — tutela contra providencias"},
+    {t:"Arts. 212 a 215 C.P. y Ley 137 de 1994 — estados de excepción"},
+    {t:"Biblioteca EJRLB — área Constitucional", u:"https://escuelajudicial.ramajudicial.gov.co/libros-biblioteca/65"}
+  ],
+  teoria_proceso:[
+    {t:"CGP (Ley 1564 de 2012) — art. 165 (medios de prueba) y carga de la prueba"},
+    {t:"Teoría de la argumentación: Hart, Dworkin, Alexy, Rawls"},
+    {t:"Interpretación jurídica y reglas de la sana crítica"},
+    {t:"Biblioteca EJRLB — Formación Básica", u:"https://escuelajudicial.ramajudicial.gov.co/libros-biblioteca/67"}
+  ],
+  procesal_civil:[
+    {t:"CGP (Ley 1564 de 2012): proceso verbal (arts. 368-373), ejecutivo (art. 422)"},
+    {t:"Medidas cautelares (art. 590) y nulidades (arts. 133-137)"},
+    {t:"Proceso de sucesión y art. 11 (exceso ritual manifiesto)"},
+    {t:"Biblioteca EJRLB — Civil, Agraria y Comercial", u:"https://escuelajudicial.ramajudicial.gov.co/libros-biblioteca/85"}
+  ],
+  administrativo:[
+    {t:"CPACA (Ley 1437 de 2011): medios de control (arts. 135-141)"},
+    {t:"Suspensión provisional (arts. 229-231)"},
+    {t:"Ley 80 de 1993 y Ley 1150 de 2007 — contratación estatal"},
+    {t:"Art. 90 C.P. y jurisprudencia del Consejo de Estado — responsabilidad del Estado"},
+    {t:"Biblioteca EJRLB — Contencioso Administrativa", u:"https://escuelajudicial.ramajudicial.gov.co/libros-biblioteca/66"}
+  ],
+  penal_transicional:[
+    {t:"Ley 1098 de 2006 — SRPA y PARD (arts. 177-179 y 199)"},
+    {t:"Ley 906 de 2004 art. 38 — ejecución de penas"},
+    {t:"Ley 975 de 2005 y Ley 1592 de 2012 — Justicia y Paz"},
+    {t:"Ley 1708 de 2014 — extinción de dominio"},
+    {t:"Biblioteca EJRLB", u:"https://escuelajudicial.ramajudicial.gov.co/biblioteca"}
+  ]
+};
 
+/* ===== estado y utilidades ===== */
 const app = document.getElementById("app");
-let state = { view: "home" };
+let state = { view:"home" };
 let trackFilter = "todos";
 const TRACKS = [
-  {id:"todos", label:"Todo el temario"},
-  {id:"procuraduria", label:"Procuraduría 2026"},
-  {id:"rama", label:"Convocatoria 28 · Rama Judicial"}
+  {id:"todos", label:"Todo el temario", color:"#1F2D3D"},
+  {id:"procuraduria", label:"Procuraduría 2026", color:TRACK.procuraduria.color},
+  {id:"rama", label:"Convocatoria 28 · Rama", color:TRACK.rama.color}
 ];
+const LS_KEY = "merito2026_scores_v1";
+function loadScores(){ try{ return JSON.parse(localStorage.getItem(LS_KEY)) || {}; }catch(e){ return {}; } }
+function saveScore(cat,tanda,score,total){ try{ const d=loadScores(); const k=cat+"/"+tanda; const pb=(d[k]&&d[k].best)||0; d[k]={best:Math.max(pb,score),total:total,last:score,at:Date.now()}; localStorage.setItem(LS_KEY,JSON.stringify(d)); }catch(e){} }
+function getScore(cat,tanda){ return loadScores()[cat+"/"+tanda]; }
+function resetProgress(){ try{ localStorage.removeItem(LS_KEY); }catch(e){} render(); }
 
 function el(tag, attrs, children){
   const e = document.createElement(tag);
   if(attrs) for(const k in attrs){
-    if(k === "class") e.className = attrs[k];
-    else if(k === "text") e.textContent = attrs[k];
-    else if(k.startsWith("on")) e.addEventListener(k.slice(2), attrs[k]);
-    else e.setAttribute(k, attrs[k]);
+    if(k==="class") e.className = attrs[k];
+    else if(k==="text") e.textContent = attrs[k];
+    else if(k==="html") e.innerHTML = attrs[k];
+    else if(k.indexOf("on")===0) e.addEventListener(k.slice(2), attrs[k]);
+    else if(attrs[k]!=null) e.setAttribute(k, attrs[k]);
   }
   if(children) children.forEach(c => c && e.appendChild(c));
   return e;
 }
 
-function render(){
-  app.innerHTML = "";
-  if(state.view === "home") renderHome();
-  else if(state.view === "category") renderCategory();
-  else if(state.view === "quiz") renderQuiz();
-  else if(state.view === "results") renderResults();
+/* extrae referencias normativas de un texto para la ruta de estudio */
+function normsFrom(t){
+  if(!t) return [];
+  const out=[];
+  const add=a=>{ if(a) a.forEach(x=>{ const v=x.replace(/\s+/g," ").trim(); if(v && out.indexOf(v)<0) out.push(v); }); };
+  add(t.match(/\b(?:Decreto Ley|Decreto|Ley)\s+\d+\s+de\s+\d{4}/g));
+  add(t.match(/\bLey\s+\d+\/\d{4}/g));
+  add(t.match(/\bActo Legislativo\s+\d+\s+de\s+\d{4}/g));
+  add(t.match(/\b(?:SU|C|T)-\d+\s+de\s+\d{4}/g));
+  add(t.match(/\b(?:SU|C|T)-\d+\/\d{2,4}/g));
+  add(t.match(/\bart(?:[íi]culos?|\.)\s*\d+[A-Za-z]?(?:\s+de\s+la\s+Constituci[oó]n)?/gi));
+  ["CPACA","CPTSS","CGP","C. Penal","C. de Co.","C.P.","C.C.","CST"].forEach(a=>{ if(t.indexOf(a)>=0 && out.indexOf(a)<0) out.push(a); });
+  return out.slice(0,5);
 }
 
-function renderHome(){
-  const top = el("div", {class:"topbar"}, [
-    el("div", {}, [
-      el("p", {class:"eyebrow", text:"Herramienta de estudio no oficial"}),
-      el("h1", {text:"Simulador Mérito 2026"})
-    ]),
-    el("button", {class:"pill", onclick: () => { if(confirm !== undefined){} resetProgress(); }, text:"Reiniciar progreso ↺"})
-  ]);
-  app.appendChild(top);
-  app.appendChild(el("p", {class:"lede", text:"Banco de 405 preguntas de práctica para dos convocatorias distintas: la Procuraduría General de la Nación (Mérito Construyendo Excelencia 2026) y la Rama Judicial (Convocatoria 28). Las áreas de conocimiento jurídico (civil, penal, laboral, familia, constitucional, procesal civil, administrativo, teoría del proceso y prueba, infancia y adolescencia) son transversales a ambas; cada convocatoria tiene además sus propias secciones de cargo específico."}));
+function render(keepScroll){
+  app.innerHTML="";
+  const v = {home:renderHome, category:renderCategory, quiz:renderQuiz, results:renderResults}[state.view] || renderHome;
+  v();
+  if(!keepScroll && typeof window!=="undefined" && window.scrollTo) window.scrollTo(0,0);
+}
 
-  const tracks = el("div", {class:"tracks"});
-  TRACKS.forEach(t => {
-    tracks.appendChild(el("button", {class:"pill" + (trackFilter===t.id ? " pill-active" : ""), onclick: () => { trackFilter = t.id; render(); }, text:t.label}));
+/* ===== portada ===== */
+function sectionHead(title, sub, color){
+  return el("div",{class:"secthead", style:"border-left-color:"+color},[
+    el("span",{text:title}),
+    sub ? el("span",{class:"st-sub", text:"· "+sub}) : null
+  ]);
+}
+function cardGrid(items){
+  const grid=el("div",{class:"grid"});
+  items.forEach(cat=>{
+    const color=CAT_COLOR[cat.id]||"#1F2D3D";
+    const totalQ=cat.tandas.reduce((a,t)=>a+t.qs.length,0);
+    grid.appendChild(el("div",{class:"card", style:"border-top-color:"+color, onclick:()=>{ state={view:"category",catId:cat.id}; render(); }},[
+      el("span",{class:"tag", style:"background:"+color, text:cat.tag}),
+      el("h3",{text:cat.name}),
+      el("p",{text:cat.desc}),
+      el("div",{class:"meta"},[ el("span",{text:cat.tandas.length+" tandas · "+totalQ+" preguntas"}), el("span",{text:"Entrar →"}) ])
+    ]));
+  });
+  return grid;
+}
+function renderHome(){
+  app.appendChild(el("div",{class:"topbar"},[
+    el("div",{},[
+      el("p",{class:"eyebrow",text:"Preparación de concursos · herramienta no oficial"}),
+      el("h1",{html:"Simulador <em>Mérito 2026</em>"})
+    ]),
+    el("button",{class:"pill",onclick:resetProgress,text:"Reiniciar progreso ↺"})
+  ]));
+  app.appendChild(el("p",{class:"lede",text:"Banco de práctica para dos concursos: la Procuraduría General de la Nación (Mérito Construyendo Excelencia 2026) y la Rama Judicial (Convocatoria 28). Primero las secciones propias de cada concurso; debajo, las áreas de conocimiento jurídico comunes a ambos. Cada respuesta te marca una ruta de estudio."}));
+
+  const tracks=el("div",{class:"tracks"});
+  TRACKS.forEach(t=>{
+    const active = trackFilter===t.id;
+    const style = active ? ("background:"+t.color+";border-color:"+t.color+";color:#fff")
+                         : ("border-color:"+t.color+";color:"+t.color);
+    tracks.appendChild(el("button",{class:"pill", style:style, onclick:()=>{ trackFilter=t.id; render(); }, text:t.label}));
   });
   app.appendChild(tracks);
 
-  const visibleCats = CATEGORIES.filter(cat => !cat.track || trackFilter === "todos" || cat.track === trackFilter);
-  const grid = el("div", {class:"grid"});
-  visibleCats.forEach(cat => {
-    const totalQ = cat.tandas.reduce((a,t)=>a+t.qs.length,0);
-    const card = el("div", {class:"card", onclick: () => { state = {view:"category", catId:cat.id}; render(); }}, [
-      el("span", {class:"tag", text:cat.tag}),
-      el("h3", {text:cat.name}),
-      el("p", {text:cat.desc}),
-      el("div", {class:"meta"}, [
-        el("span", {text: cat.tandas.length+" tandas · "+totalQ+" preguntas"}),
-        el("span", {text:"Entrar →"})
-      ])
-    ]);
-    grid.appendChild(card);
+  const visible = CATEGORIES.filter(c => !c.track || trackFilter==="todos" || c.track===trackFilter);
+  const areas = visible.filter(c => !c.track);
+  const order = trackFilter==="todos" ? ["procuraduria","rama"] : (trackFilter==="procuraduria" ? ["procuraduria"] : trackFilter==="rama" ? ["rama"] : []);
+  order.forEach(tk=>{
+    const items = visible.filter(c => c.track===tk);
+    if(!items.length) return;
+    app.appendChild(sectionHead(TRACK[tk].label+" — secciones del concurso", TRACK[tk].desc, TRACK[tk].color));
+    app.appendChild(cardGrid(items));
   });
-  app.appendChild(grid);
+  if(areas.length){
+    app.appendChild(sectionHead("Áreas de conocimiento jurídico", "Temario sustantivo común a ambos concursos.", "#1F2D3D"));
+    app.appendChild(cardGrid(areas));
+  }
 
-  app.appendChild(el("div", {class:"disclaimer"}, [
-    el("p", {}, [document.createTextNode("")]),
-  ]));
-  const disc = app.querySelector(".disclaimer");
-  disc.innerHTML = '<b>Importante:</b> material de estudio elaborado a partir de normas públicas (Constitución Política, Decretos Ley 262/263/264/265 de 2000, Código Civil, Código Penal, Código General del Proceso, CPACA, Código Sustantivo del Trabajo y normas de familia, entre otras). No son las preguntas reales de ningún examen oficial ni provienen de un banco oficial: úsalas como repaso de temas, no como predicción del examen. Tu progreso se guarda solo en este navegador. &nbsp;·&nbsp; ¿Buscas el banco detallado de <b>Derecho Civil por niveles de dificultad</b> (Convocatoria 28)? <a href="banco-civil.html">Abrir el banco por niveles →</a>';
+  app.appendChild(el("div",{class:"disclaimer"}));
+  app.querySelector(".disclaimer").innerHTML = '<b>Importante:</b> material de estudio elaborado a partir de normas públicas (Constitución Política, Decretos Ley 262/263/264/265 de 2000, Código Civil, Código Penal, Código General del Proceso, CPACA, Código Sustantivo del Trabajo y normas de familia, entre otras). No son las preguntas reales de ningún examen oficial ni provienen de un banco oficial: úsalas como repaso de temas, no como predicción del examen. Tu progreso se guarda solo en este navegador. &nbsp;·&nbsp; ¿Buscas el banco detallado de <b>Derecho Civil por niveles de dificultad</b> (Convocatoria 28)? <a href="banco-civil.html">Abrir el banco por niveles →</a>';
 
-  app.appendChild(el("footer", {}, [
-    el("span", {text:"Convocatoria 28 (Rama Judicial) y concurso PGN 2026 · práctica no oficial"}),
-    el("span", {text:"Práctica autodirigida · no afiliado a la PGN ni a la Universidad de Antioquia"})
+  app.appendChild(el("footer",{},[
+    el("span",{text:"Convocatoria 28 (Rama Judicial) y concurso PGN 2026 · práctica no oficial"}),
+    el("span",{text:"El progreso se guarda en este navegador"})
   ]));
 }
 
-function resetProgress(){
-  try{ localStorage.removeItem(LS_KEY); }catch(e){}
-  render();
-}
-
+/* ===== categoría + material de estudio ===== */
 function renderCategory(){
   const cat = CATEGORIES.find(c => c.id === state.catId);
-  app.appendChild(el("button", {class:"back", onclick: () => { state = {view:"home"}; render(); }, text:"← Volver a categorías"}));
-  app.appendChild(el("p", {class:"eyebrow", text:cat.tag}));
-  app.appendChild(el("h1", {text:cat.name}));
-  app.appendChild(el("p", {class:"lede", text:cat.desc}));
+  const color = CAT_COLOR[cat.id] || "#1F2D3D";
+  app.appendChild(el("button",{class:"back",onclick:()=>{ state={view:"home"}; render(); },text:"← Volver a las secciones"}));
+  app.appendChild(el("p",{class:"eyebrow", style:"color:"+color, text:cat.tag}));
+  app.appendChild(el("h1",{text:cat.name}));
+  app.appendChild(el("p",{class:"lede",text:cat.desc}));
 
-  const list = el("div", {class:"tandalist"});
-  cat.tandas.forEach(tanda => {
-    const sc = getScore(cat.id, tanda.id);
-    const scoreText = sc ? ("Mejor puntaje: "+sc.best+"/"+sc.total) : "Sin intentos aún";
-    const row = el("div", {class:"tandarow"}, [
-      el("div", {class:"info"}, [
-        el("h3", {text: tanda.label + " · " + tanda.qs.length + " preguntas"}),
-        el("div", {class:"score"}, sc ? [document.createTextNode("Mejor puntaje: "), el("b", {text: sc.best+"/"+sc.total})] : [document.createTextNode(scoreText)])
+  const mats = MATERIAL[cat.id];
+  if(mats){
+    const ul=el("ul",{});
+    mats.forEach(m=>{
+      if(m.u) ul.appendChild(el("li",{},[ el("a",{href:m.u, target:"_blank", rel:"noopener", text:m.t}) ]));
+      else ul.appendChild(el("li",{text:m.t}));
+    });
+    app.appendChild(el("div",{class:"material", style:"border-left-color:"+color},[
+      el("h3",{text:"📚 Material de estudio de esta sección"}),
+      el("p",{style:"font-size:.82rem;color:var(--gris)",text:"Normas y fuentes que evalúan estas preguntas. Repásalas antes o después de cada tanda."}),
+      ul
+    ]));
+  }
+
+  const list=el("div",{class:"tandalist"});
+  cat.tandas.forEach(t=>{
+    const sc=getScore(cat.id,t.id);
+    list.appendChild(el("div",{class:"tandarow"},[
+      el("div",{class:"info"},[
+        el("h3",{text:t.label+" · "+t.qs.length+" preguntas"}),
+        el("div",{class:"score"}, sc ? [document.createTextNode("Mejor puntaje: "), el("b",{text:sc.best+"/"+sc.total})] : [document.createTextNode("Sin intentos aún")])
       ]),
-      el("button", {class:"btn", onclick: () => startQuiz(cat.id, tanda.id), text: sc ? "Repetir" : "Comenzar"})
-    ]);
-    list.appendChild(row);
+      el("button",{class:"btn", style:"background:"+color, onclick:()=>startQuiz(cat.id,t.id), text: sc ? "Repetir" : "Comenzar"})
+    ]));
   });
   app.appendChild(list);
 }
 
+/* ===== quiz ===== */
 function startQuiz(catId, tandaId){
-  const cat = CATEGORIES.find(c => c.id === catId);
-  const tanda = cat.tandas.find(t => t.id === tandaId);
-  state = {
-    view: "quiz", catId, tandaId,
-    idx: 0,
-    answers: new Array(tanda.qs.length).fill(null),
-    locked: false
-  };
+  const cat=CATEGORIES.find(c=>c.id===catId), t=cat.tandas.find(x=>x.id===tandaId);
+  state={ view:"quiz", catId:catId, tandaId:tandaId, idx:0, answers:new Array(t.qs.length).fill(null) };
   render();
 }
-
-function renderQuiz(){
-  const cat = CATEGORIES.find(c => c.id === state.catId);
-  const tanda = cat.tandas.find(t => t.id === state.tandaId);
-  const q = tanda.qs[state.idx];
-  const total = tanda.qs.length;
-
-  const bar = el("div", {class:"progressbar"}, [
-    el("div", {class:"track"}, [ el("div", {class:"fill", style:"width:"+(((state.idx)/total)*100)+"%"}) ]),
-    el("div", {class:"row"}, [
-      el("span", {text: cat.name + " · " + tanda.label}),
-      el("span", {text: "Pregunta " + (state.idx+1) + " / " + total})
-    ])
-  ]);
-  app.appendChild(bar);
-
-  const answered = state.answers[state.idx] !== null;
-  const card = el("div", {class:"qcard"});
-  card.appendChild(el("div", {class:"qtext", text: q.q}));
-
-  q.o.forEach((optText, i) => {
-    const classes = ["opt"];
-    if(answered){
-      if(i === q.c) classes.push("correct");
-      else if(i === state.answers[state.idx]) classes.push("incorrect");
-    }
-    const btn = el("button", {class: classes.join(" "), disabled: answered ? "true" : null, text: optText, onclick: () => selectAnswer(i)});
-    if(!answered) btn.removeAttribute("disabled");
-    else btn.setAttribute("disabled","true");
-    card.appendChild(btn);
-  });
-
-  if(answered){
-    card.appendChild(el("div", {class:"explain"}, [
-      el("span", {}, [document.createTextNode("")])
+function rutaBox(ok, q, cat){
+  let norms = normsFrom(q.e).concat(normsFrom(q.q));
+  norms = norms.filter((v,i,a)=>a.indexOf(v)===i).slice(0,5);
+  const box=el("div",{class:"ruta "+(ok?"ok":"bad")});
+  if(ok){
+    box.appendChild(el("span",{class:"rt-lbl",text:"Punto dominado"}));
+    box.appendChild(el("span",{html:"Refuerzo opcional del tema <b>"+cat.name+"</b>"+(norms.length?", sobre:":".")}));
+  } else {
+    box.appendChild(el("span",{class:"rt-lbl",text:"Ruta de estudio"}));
+    box.appendChild(el("span",{html:"Repasa el tema <b>"+cat.name+"</b>"+(norms.length?" — enfócate en:":".")}));
+  }
+  if(norms.length){ const w=el("div",{}); norms.forEach(n=>w.appendChild(el("span",{class:"norm",text:n}))); box.appendChild(w); }
+  if(!ok){
+    box.appendChild(el("div",{style:"margin-top:9px"},[
+      el("a",{href:"#", onclick:(e)=>{ if(e&&e.preventDefault)e.preventDefault(); state={view:"category",catId:cat.id}; render(); }, text:"Ver material de estudio de esta sección →"})
     ]));
-    const exp = card.querySelector(".explain");
-    exp.innerHTML = "<b>" + (state.answers[state.idx]===q.c ? "Correcto. " : "No es correcto. ") + "</b>" + q.e;
   }
-
-  const footer = el("div", {class:"qfooter"});
+  return box;
+}
+function renderQuiz(){
+  const cat=CATEGORIES.find(c=>c.id===state.catId), t=cat.tandas.find(x=>x.id===state.tandaId);
+  const color=CAT_COLOR[cat.id]||"#1F2D3D";
+  const q=t.qs[state.idx], total=t.qs.length, answered=state.answers[state.idx]!==null;
+  app.appendChild(el("div",{class:"progressbar"},[
+    el("div",{class:"track"},[ el("div",{class:"fill", style:"width:"+((state.idx/total)*100)+"%;background:"+color}) ]),
+    el("div",{class:"row"},[ el("span",{text:cat.name+" · "+t.label}), el("span",{text:"Pregunta "+(state.idx+1)+" / "+total}) ])
+  ]));
+  const card=el("div",{class:"qcard"});
+  card.appendChild(el("div",{class:"qtext",text:q.q}));
+  q.o.forEach((opt,i)=>{
+    const cls=["opt"];
+    if(answered){ if(i===q.c) cls.push("correct"); else if(i===state.answers[state.idx]) cls.push("incorrect"); }
+    card.appendChild(el("button",{class:cls.join(" "), disabled: answered?"true":null, text:opt, onclick:()=>selectAnswer(i)}));
+  });
   if(answered){
-    footer.appendChild(el("button", {class:"btn", onclick: nextQuestion, text: (state.idx+1 < total) ? "Siguiente pregunta →" : "Ver resultados →"}));
+    const ok=state.answers[state.idx]===q.c;
+    card.appendChild(el("div",{class:"explain", html:"<b>"+(ok?"Correcto. ":"No es correcto. ")+"</b>"+q.e}));
+    card.appendChild(rutaBox(ok,q,cat));
+    card.appendChild(el("div",{class:"qfooter"},[
+      el("button",{class:"btn", style:"background:"+color, onclick:nextQuestion, text:(state.idx+1<total)?"Siguiente pregunta →":"Ver resultados →"})
+    ]));
   }
-  card.appendChild(footer);
   app.appendChild(card);
 }
-
-function selectAnswer(i){
-  if(state.answers[state.idx] !== null) return;
-  state.answers[state.idx] = i;
-  render();
-}
-
+function selectAnswer(i){ if(state.answers[state.idx]!==null) return; state.answers[state.idx]=i; render(true); }
 function nextQuestion(){
-  const cat = CATEGORIES.find(c => c.id === state.catId);
-  const tanda = cat.tandas.find(t => t.id === state.tandaId);
-  if(state.idx + 1 < tanda.qs.length){
-    state.idx += 1;
-    render();
-  } else {
-    let score = 0;
-    tanda.qs.forEach((q,i) => { if(state.answers[i] === q.c) score++; });
-    saveScore(state.catId, state.tandaId, score, tanda.qs.length);
-    state = { view: "results", catId: state.catId, tandaId: state.tandaId, answers: state.answers };
+  const cat=CATEGORIES.find(c=>c.id===state.catId), t=cat.tandas.find(x=>x.id===state.tandaId);
+  if(state.idx+1<t.qs.length){ state.idx++; render(); }
+  else {
+    let s=0; t.qs.forEach((q,i)=>{ if(state.answers[i]===q.c) s++; });
+    saveScore(state.catId, state.tandaId, s, t.qs.length);
+    state={ view:"results", catId:state.catId, tandaId:state.tandaId, answers:state.answers };
     render();
   }
 }
 
+/* ===== resultados + ruta global ===== */
 function renderResults(){
-  const cat = CATEGORIES.find(c => c.id === state.catId);
-  const tanda = cat.tandas.find(t => t.id === state.tandaId);
-  let score = 0;
-  tanda.qs.forEach((q,i) => { if(state.answers[i] === q.c) score++; });
+  const cat=CATEGORIES.find(c=>c.id===state.catId), t=cat.tandas.find(x=>x.id===state.tandaId);
+  const color=CAT_COLOR[cat.id]||"#1F2D3D";
+  let score=0; t.qs.forEach((q,i)=>{ if(state.answers[i]===q.c) score++; });
+  app.appendChild(el("button",{class:"back",onclick:()=>{ state={view:"category",catId:state.catId}; render(); },text:"← Volver a "+cat.name}));
+  app.appendChild(el("div",{class:"results"},[
+    el("p",{class:"eyebrow", style:"color:"+color, text:cat.name+" · "+t.label}),
+    el("div",{class:"scorebig", style:"color:"+color, text:score+"/"+t.qs.length}),
+    el("p",{class:"lede", style:"margin:0 auto", text: score===t.qs.length ? "Puntaje perfecto en esta tanda." : "Abajo tienes la ruta de estudio según tus respuestas."})
+  ]));
 
-  app.appendChild(el("button", {class:"back", onclick: () => { state = {view:"category", catId:state.catId}; render(); }, text:"← Volver a " + cat.name}));
+  const wrong=[]; t.qs.forEach((q,i)=>{ if(state.answers[i]!==q.c) wrong.push(q); });
+  if(wrong.length){
+    const allNorms=[]; wrong.forEach(q=>{ normsFrom(q.e).forEach(n=>{ if(allNorms.indexOf(n)<0) allNorms.push(n); }); });
+    const panel=el("div",{class:"routepanel"});
+    panel.appendChild(el("h3",{text:"🧭 Ruta de estudio sugerida"}));
+    panel.appendChild(el("p",{style:"font-size:.86rem;color:var(--gris)", html:"Fallaste <b>"+wrong.length+"</b> de "+t.qs.length+". Concéntrate en el material de <b>"+cat.name+"</b>"+(allNorms.length?", en particular en estas fuentes:":".")}));
+    if(allNorms.length){ const w=el("div",{style:"margin-top:6px"}); allNorms.slice(0,12).forEach(n=>w.appendChild(el("span",{class:"norm",text:n}))); panel.appendChild(w); }
+    panel.appendChild(el("div",{style:"margin-top:13px"},[
+      el("button",{class:"btn ghost small", onclick:()=>{ state={view:"category",catId:cat.id}; render(); }, text:"Ver material de estudio →"})
+    ]));
+    app.appendChild(panel);
+  }
 
-  const results = el("div", {class:"results"}, [
-    el("p", {class:"eyebrow", text: cat.name + " · " + tanda.label}),
-    el("div", {class:"scorebig", text: score + "/" + tanda.qs.length}),
-    el("p", {class:"lede", text: score === tanda.qs.length ? "Puntaje perfecto en esta tanda." : "Revisa abajo las preguntas falladas con su explicación."})
-  ]);
-  results.style.margin = "0 auto";
-  app.appendChild(results);
+  app.appendChild(el("div",{class:"footer-actions"},[
+    el("button",{class:"btn", style:"background:"+color, onclick:()=>startQuiz(state.catId,state.tandaId), text:"Repetir esta tanda"}),
+    el("button",{class:"btn ghost", onclick:()=>{ state={view:"category",catId:cat.id}; render(); }, text:"Elegir otra tanda"})
+  ]));
 
-  const footerActions = el("div", {class:"footer-actions"}, [
-    el("button", {class:"btn", onclick: () => startQuiz(state.catId, state.tandaId), text:"Repetir esta tanda"}),
-    el("button", {class:"btn ghost", onclick: () => { state = {view:"category", catId: state.catId}; render(); }, text:"Elegir otra tanda"})
-  ]);
-  app.appendChild(footerActions);
-
-  const review = el("div", {class:"reviewlist"});
-  tanda.qs.forEach((q,i) => {
-    const ok = state.answers[i] === q.c;
-    const item = el("div", {class: "reviewitem " + (ok ? "ok" : "bad")});
-    item.appendChild(el("div", {class:"status", text: (ok?"Correcta":"Incorrecta") + " · Pregunta " + (i+1)}));
-    item.appendChild(el("p", {text: q.q, style:"margin-top:4px;font-weight:600"}));
+  const review=el("div",{class:"reviewlist"});
+  t.qs.forEach((q,i)=>{
+    const ok=state.answers[i]===q.c;
+    const item=el("div",{class:"reviewitem "+(ok?"ok":"bad")});
+    item.appendChild(el("div",{class:"status", text:(ok?"Correcta":"Incorrecta")+" · Pregunta "+(i+1)}));
+    item.appendChild(el("p",{style:"margin-top:4px;font-weight:600", text:q.q}));
     if(!ok){
-      item.appendChild(el("p", {text: "Tu respuesta: " + q.o[state.answers[i]], style:"margin-top:6px;color:var(--incorrect);font-size:.85rem"}));
-      item.appendChild(el("p", {text: "Respuesta correcta: " + q.o[q.c], style:"margin-top:2px;color:var(--correct);font-size:.85rem"}));
+      item.appendChild(el("p",{style:"margin-top:6px;color:var(--sello);font-size:.85rem", text:"Tu respuesta: "+q.o[state.answers[i]]}));
+      item.appendChild(el("p",{style:"margin-top:2px;color:var(--ok);font-size:.85rem", text:"Respuesta correcta: "+q.o[q.c]}));
     }
-    item.appendChild(el("p", {text: q.e, style:"margin-top:6px;color:var(--text-dim);font-size:.82rem"}));
+    item.appendChild(el("p",{style:"margin-top:6px;color:var(--gris);font-size:.82rem", text:q.e}));
+    const norms=normsFrom(q.e);
+    if(norms.length){
+      const w=el("div",{class:"ruta "+(ok?"ok":"bad"), style:"margin-top:8px"});
+      w.appendChild(el("span",{class:"rt-lbl", text: ok?"Fundamento":"Repasa"}));
+      const ww=el("div",{}); norms.forEach(n=>ww.appendChild(el("span",{class:"norm",text:n}))); w.appendChild(ww);
+      item.appendChild(w);
+    }
     review.appendChild(item);
   });
   app.appendChild(review);
 }
 
 render();
+
 </script>
 </body>
 </html>
