@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preparación Convocatoria 28 · Banco de preguntas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --tinta:#1F2D3D; --papel:#F4F6F5; --carpeta:#E9EDEA; --sello:#9E2B25;
+    --oro:#8C6D1F; --gris:#5C6670; --ok:#2E6B45; --linea:#C9D0CC;
+    --display:'Fraunces', Georgia, serif;
+    --body:'Inter', 'Segoe UI', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--papel);color:var(--tinta);font-family:var(--body);line-height:1.62;min-height:100vh;
+    font-size:16.5px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    background-image:repeating-linear-gradient(0deg, transparent, transparent 34px, rgba(31,45,61,.025) 34px, rgba(31,45,61,.025) 35px)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px 80px}
+  .quizwrap{max-width:840px;margin:0 auto}
+  .sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px;margin-top:10px}
+  .tema-block{margin-bottom:26px}
+  .tema-head{font-family:var(--display);font-size:1.18rem;font-weight:600;margin:0 0 2px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .tema-head .tnum{background:var(--tinta);color:#fff;font-family:var(--body);font-size:.74rem;font-weight:700;letter-spacing:.06em;padding:2px 9px;border-radius:3px}
+  .tema-head .tcount{color:var(--gris);font-size:.8rem;font-weight:400}
+  .lv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+  .lv{position:relative;text-align:left;border:1px solid var(--linea);background:#fff;padding:12px 14px;cursor:pointer;font-family:var(--body);
+    display:flex;flex-direction:column;gap:2px;border-left:4px solid var(--gris);transition:transform .08s,border-color .15s}
+  .lv:hover:not(.disabled){transform:translateY(-1px);border-color:var(--tinta)}
+  .lv:focus-visible{outline:3px solid var(--sello);outline-offset:2px}
+  .lv.disabled{opacity:.4;cursor:not-allowed}
+  .lv-name{font-weight:700;font-size:.95rem}
+  .lv-n{font-size:.74rem;color:var(--gris);letter-spacing:.04em}
+  .lv-done{position:absolute;top:10px;right:12px;font-size:.72rem;color:var(--ok);font-weight:700}
+  .lv1{border-left-color:#2E6B45} .lv2{border-left-color:#8C6D1F} .lv3{border-left-color:#9E2B25} .lv0{border-left-color:var(--tinta)}
+  .chip.nivel{color:#fff;border:none}
+  .chip.nivel.n1{background:#2E6B45} .chip.nivel.n2{background:#8C6D1F} .chip.nivel.n3{background:#9E2B25}
+  .diff-diag{margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .dd-lbl{font-size:.78rem;color:var(--gris);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  .dd-chip{font-size:.82rem;border:1px solid var(--linea);background:#fff;padding:4px 10px;border-radius:20px;font-weight:600}
+  .dd-chip.weak{border-color:var(--sello);color:var(--sello)}
+  .rel-badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.02em;padding:2px 9px;border-radius:20px;vertical-align:middle;white-space:nowrap}
+  .rel-trans{background:#26506e;color:#fff}
+  .rel-civil{background:#8C6D1F;color:#fff}
+  .rel-penal{background:#8a2f2a;color:#fff}
+  .rel-laboral{background:#2E6B45;color:#fff}
+  .rel-admin{background:#5a4a7a;color:#fff}
+  .rel-comp{background:transparent;color:var(--gris);border:1px dashed var(--linea)}
+  .ambito{font-size:.8rem;color:var(--gris);margin:2px 0 0;font-style:italic}
+  .leyenda{font-size:.82rem;color:var(--gris);line-height:1.9;margin-bottom:18px;padding:12px 14px;background:#fff;border:1px solid var(--linea);border-radius:6px}
+  .leyenda .rel-badge{margin-right:4px}
+  .progress-rail{position:sticky;top:0;z-index:10;height:5px;background:var(--carpeta)}
+  .progress-fill{height:100%;width:0%;background:var(--sello);transition:width .35s ease}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  a{color:var(--sello)}
+
+  header.masthead{padding:40px 0 24px;border-bottom:3px double var(--tinta);margin-bottom:28px}
+  .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gris);font-weight:600}
+  h1{font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.1;margin:.35em 0 .25em}
+  h1 em{font-style:italic;color:var(--sello)}
+  .sub{color:var(--gris);max-width:64ch;font-size:.94rem}
+
+  .panel{background:#fff;border:1px solid var(--linea);padding:24px;margin-bottom:22px}
+  .panel.top{border-top:6px solid var(--tinta)}
+  .panel h2{font-family:var(--display);font-size:1.4rem;font-weight:600;margin-bottom:12px}
+  .panel h3{font-family:var(--display);font-size:1.12rem;font-weight:600;margin:16px 0 8px}
+  .panel p{font-size:.92rem}
+
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0 4px}
+  .stat{border:1px solid var(--linea);background:var(--papel);padding:14px;text-align:center}
+  .stat .v{font-family:var(--display);font-size:1.9rem;font-weight:700;line-height:1}
+  .stat .k{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin-top:6px;display:block}
+
+  .day-card{width:100%;text-align:left;border:1px solid var(--linea);background:var(--papel);padding:16px 18px;cursor:pointer;
+    font-family:var(--body);display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:10px}
+  .day-card:hover{border-color:var(--tinta);background:#fff}
+  .day-card:focus-visible{outline:3px solid var(--sello);outline-offset:2px}
+  .day-card .dn{font-family:var(--display);font-size:1.15rem;font-weight:600}
+  .day-card .dd{font-size:.8rem;color:var(--gris);margin-top:2px}
+  .day-card .ds{font-size:.78rem;font-weight:700;white-space:nowrap}
+  .day-card .ds.done{color:var(--ok)} .day-card .ds.pending{color:var(--oro)}
+
+  .cat-row{margin-bottom:12px}
+  .cat-row .cat-top{display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:5px;gap:10px}
+  .bar{height:9px;background:var(--carpeta);position:relative}
+  .bar i{position:absolute;inset:0;right:auto;background:var(--tinta)}
+  .bar i.weak{background:var(--sello)}
+  .weak-note{font-size:.83rem;color:var(--sello);font-weight:600}
+  .empty{font-size:.88rem;color:var(--gris);font-style:italic}
+
+  button.primary{font-family:var(--body);font-weight:700;background:var(--tinta);color:#fff;border:none;
+    padding:13px 24px;cursor:pointer;text-transform:uppercase;font-size:.82rem;letter-spacing:.14em}
+  button.primary:hover{background:#2c4058}
+  button.ghost{font-family:var(--body);font-weight:700;background:transparent;color:var(--tinta);border:1px solid var(--tinta);
+    padding:12px 22px;cursor:pointer;text-transform:uppercase;font-size:.78rem;letter-spacing:.14em}
+  button.primary:focus-visible,button.ghost:focus-visible,button.opt:focus-visible{outline:3px solid var(--sello);outline-offset:2px}
+
+  .folio{background:#fff;border:1px solid var(--linea);padding:26px 26px 30px}
+  .folio-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--oro);border:1px solid currentColor;padding:4px 9px}
+  .chip.tipo{color:var(--sello)}
+  .folio-num{font-family:var(--display);font-style:italic;color:var(--gris);font-size:.95rem;white-space:nowrap}
+  .folio-num b{color:var(--tinta);font-style:normal;font-size:1.3rem}
+  .howto{font-size:.79rem;color:var(--gris);border:1px dashed var(--linea);padding:9px 12px;margin:10px 0 18px;background:var(--papel)}
+  .q-text{font-family:var(--display);font-size:1.3rem;font-weight:500;line-height:1.4;margin-bottom:16px;letter-spacing:-.005em}
+
+  ol.statements{margin:0 0 18px 0;list-style:none;counter-reset:st}
+  ol.statements li{counter-increment:st;position:relative;padding:8px 10px 8px 40px;border-bottom:1px solid var(--carpeta);font-size:.94rem}
+  ol.statements li::before{content:counter(st);position:absolute;left:8px;top:9px;width:22px;height:22px;
+    border:1px solid var(--tinta);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700}
+
+  .ar-block{margin-bottom:18px}
+  .ar-block .lbl{font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+  .ar-block p.claim{font-size:.97rem;padding:8px 12px;border-left:3px solid var(--tinta);background:var(--papel);margin:4px 0 10px}
+  .porque{font-family:var(--display);font-style:italic;font-weight:700;text-align:center;letter-spacing:.3em;color:var(--sello);margin:8px 0}
+
+  .opts{display:grid;gap:10px}
+  button.opt{text-align:left;font-family:var(--body);font-size:.93rem;line-height:1.45;color:var(--tinta);
+    background:var(--papel);border:1px solid var(--linea);padding:12px 15px 12px 46px;cursor:pointer;position:relative}
+  button.opt .letter{position:absolute;left:13px;top:11px;width:22px;height:22px;border:1px solid var(--gris);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--gris)}
+  button.opt:hover:not(:disabled){border-color:var(--tinta);background:#fff}
+  button.opt:disabled{cursor:default}
+  button.opt.correct{border-color:var(--ok);background:#EDF4EF}
+  button.opt.correct .letter{border-color:var(--ok);color:var(--ok)}
+  button.opt.wrong{border-color:var(--sello);background:#F8EDEC}
+  button.opt.wrong .letter{border-color:var(--sello);color:var(--sello)}
+  button.opt.dim{opacity:.45}
+
+  .feedback{margin-top:20px;border-left:4px solid var(--tinta);background:var(--carpeta);padding:14px 16px;font-size:.9rem}
+  .feedback .verdict{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem;display:block;margin-bottom:6px}
+  .feedback.good{border-left-color:var(--ok)} .feedback.good .verdict{color:var(--ok)}
+  .feedback.bad{border-left-color:var(--sello)} .feedback.bad .verdict{color:var(--sello)}
+  .feedback .basis{display:block;margin-top:8px;color:var(--gris);font-size:.82rem;font-style:italic}
+  .feedback .area-eval{display:block;margin-bottom:8px;font-size:.82rem;color:var(--tinta);background:#fff;border:1px solid var(--linea);padding:5px 9px;border-radius:4px}
+  .feedback.good .area-eval b{color:var(--ok)} .feedback.bad .area-eval b{color:var(--sello)}
+
+  .nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:10px;flex-wrap:wrap}
+  .score-live{font-size:.8rem;color:var(--gris);font-variant-numeric:tabular-nums}
+
+  .acta{background:#fff;border:1px solid var(--linea);padding:32px 26px}
+  .acta h2{font-family:var(--display);font-weight:600;font-size:1.7rem;text-align:center}
+  .acta .acta-sub{text-align:center;color:var(--gris);font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;margin:4px 0 24px}
+  .seal{width:122px;height:122px;border:3px solid var(--sello);border-radius:50%;margin:0 auto 8px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;color:var(--sello);transform:rotate(-7deg);
+    box-shadow:inset 0 0 0 3px #fff, inset 0 0 0 5px var(--sello)}
+  .seal .pct{font-family:var(--display);font-weight:700;font-size:1.9rem;line-height:1}
+  .seal .lbl{font-size:.55rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-top:4px;text-align:center}
+  .verdict-line{text-align:center;font-family:var(--display);font-size:1.12rem;font-style:italic;margin:14px 0 22px}
+  .split-title{font-family:var(--display);font-size:1.1rem;margin:18px 0 10px;border-bottom:1px solid var(--linea);padding-bottom:4px}
+  .review{margin-top:26px;border-top:1px solid var(--linea);padding-top:18px}
+  .review h3{font-family:var(--display);font-size:1.12rem;margin-bottom:12px}
+  .review-item{font-size:.85rem;padding:10px 0;border-bottom:1px solid var(--carpeta)}
+  .review-item .rq{font-weight:600}
+  .review-item .ra{color:var(--ok)}
+  .center{text-align:center;margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  footer{margin-top:30px;font-size:.78rem;color:var(--gris);border-top:1px solid var(--linea);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="progress-rail"><div class="progress-fill" id="bar"></div></div>
+<div class="wrap">
+  <header class="masthead">
+    <span class="eyebrow">Preparación Convocatoria 28 · Rama Judicial</span>
+    <h1 id="site-title">Preparación <em>Convocatoria 28</em></h1>
+    <p class="sub" id="site-sub"></p>
+  </header>
+  <main id="app"></main>
+  <footer>
+    Formulario de preparación para la Convocatoria 28 de la Rama Judicial · Todas las especialidades.
+    El progreso se guarda en este navegador.
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+/* ── Almacenamiento seguro (localStorage en GitHub Pages; memoria si no está disponible) ── */
+const memStore={};
+const store={
+  get(k){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):null }catch(e){ return memStore[k]||null } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){ memStore[k]=v } }
+};
+const PKEY='diplomado28_progreso_v1';
+function getProgress(){ return store.get(PKEY)||{} }
+function saveDayResult(dayId,payload){ const p=getProgress(); p[dayId]=payload; store.set(PKEY,p) }
+
+/* ── Constantes PGN ── */
+const OPTS_II=["Si las opciones 1, 2 y 3 son correctas","Si las opciones 1 y 3 son correctas","Si las opciones 2 y 4 son correctas","Si solamente la opción 4 es correcta"];
+const OPTS_III=["La afirmación y la razón son VERDADERAS y la razón es una explicación CORRECTA de la afirmación","La afirmación y la razón son VERDADERAS, pero la razón NO es una explicación correcta de la afirmación","La afirmación es VERDADERA, pero la razón es FALSA","La afirmación es FALSA, pero la razón es VERDADERA"];
+const HOWTO={1:"Tipo I — Única respuesta: seleccione la única opción correcta.",
+2:"Tipo II — Opciones combinadas: una, dos, tres o todas las opciones numeradas pueden ser correctas. Elija la combinación según la clave A, B, C o D.",
+3:"Tipo III — Análisis de relaciones: evalúe la veracidad de la AFIRMACIÓN y de la RAZÓN, y la relación lógica entre ellas."};
+const tipoName={1:'Tipo I · Única respuesta',2:'Tipo II · Opciones combinadas',3:'Tipo III · Afirmación — Razón'};
+const letters=['A','B','C','D'];
+const app=document.getElementById('app'), bar=document.getElementById('bar');
+let currentDay=null, idx=0, score=0, answered=false, results=[], areaTally={}, diffTally={1:{ok:0,tot:0},2:{ok:0,tot:0},3:{ok:0,tot:0}};
+
+function esc(s){const d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML}
+function optionSet(q){return q.t===2?OPTS_II:q.t===3?OPTS_III:q.o}
+function days(){return (typeof DIPLOMADO!=='undefined'&&Array.isArray(DIPLOMADO.dias))?DIPLOMADO.dias:[]}
+
+/* Etiqueta corta para una subsección */
+function shortLabel(c){return String(c||'').replace(/\s*\(ICDP\)\s*$/,'').replace(/\s*·\s*módulos ICDP.*$/i,'').trim();}
+/* Base de la etiqueta: el texto antes del " · " (sin el nombre del docente) */
+function baseLabel(c){return shortLabel(c).split(' · ')[0].trim();}
+/* Título de una sección a partir de las bases distintas que contiene */
+function secTitle(bases){
+  const u=[...new Set(bases)];
+  if(u.length<=2) return u.join(' · ');
+  return u.slice(0,2).join(' · ')+' · +'+(u.length-2);
+}
+
+/* Expande cada tema en secciones de MÁXIMO 20 preguntas. Empaca los
+   submódulos pequeños juntos hasta llenar 20 (sin tarjetas diminutas) y
+   parte en "Parte k/K" cualquier submódulo que supere 20. Cada sección es
+   una tarjeta jugable con su propio id y progreso. */
+const MAX_SEC=20;
+function sections(){
+  const out=[];
+  days().forEach(t=>{
+    const order=[], groups={};
+    (t.preguntas||[]).forEach(q=>{const k=q.c||t.titulo; if(!groups[k]){groups[k]=[];order.push(k);} groups[k].push(q);});
+    const raw=[]; // secciones crudas: {preguntas, bases:[], part, parts}
+    let buf=[], bufBases=[];
+    const flush=()=>{ if(buf.length){raw.push({preguntas:buf,bases:bufBases.slice(),part:0,parts:1}); buf=[];bufBases=[];} };
+    order.forEach(k=>{
+      const arr=groups[k];
+      if(arr.length>MAX_SEC){
+        flush();
+        const K=Math.ceil(arr.length/MAX_SEC);
+        for(let i=0;i<K;i++) raw.push({preguntas:arr.slice(i*MAX_SEC,(i+1)*MAX_SEC),bases:[baseLabel(k)],part:i+1,parts:K});
+        return;
+      }
+      if(buf.length+arr.length>MAX_SEC) flush();
+      buf.push(...arr); bufBases.push(baseLabel(k));
+    });
+    flush();
+    raw.forEach((s,i)=>{
+      out.push({
+        id:t.id+'-'+(i+1),
+        temaNum:t.numero, temaTit:t.titulo,
+        numero:t.numero,
+        titulo:secTitle(s.bases)+(s.parts>1?(' · Parte '+s.part+'/'+s.parts):''),
+        preguntas:s.preguntas
+      });
+    });
+  });
+  return out;
+}
+
+/* ── Dashboard ── */
+function renderDashboard(){
+  if(typeof DIPLOMADO==='undefined'){
+    document.getElementById('app').innerHTML='<div class="panel top"><h2>Falta el archivo data.js</h2><p>Esta página necesita el archivo <b>data.js</b> en la misma carpeta. Si estás viendo una previsualización aislada, es normal que aparezca este aviso: sube <b>index.html</b> y <b>data.js</b> juntos a la raíz del repositorio y en GitHub Pages funcionará.</p></div>';
+    return;
+  }
+  bar.style.width='0%';
+  document.getElementById('site-sub').textContent=(typeof DIPLOMADO!=='undefined'&&DIPLOMADO.subtitulo)||'';
+
+  const p=getProgress();
+  /* estadísticas globales: agregamos TODAS las prácticas guardadas (tema×nivel) */
+  let done=0, sumOk=0, sumTot=0; const areas={}, diffs={1:{ok:0,tot:0},2:{ok:0,tot:0},3:{ok:0,tot:0}};
+  Object.values(p).forEach(r=>{
+    if(!r||!r.total)return;
+    done++; sumOk+=r.score; sumTot+=r.total;
+    Object.entries(r.byArea||{}).forEach(([a,v])=>{areas[a]=areas[a]||{ok:0,tot:0};areas[a].ok+=v.ok;areas[a].tot+=v.tot;});
+    Object.entries(r.byDiff||{}).forEach(([d,v])=>{if(diffs[d]){diffs[d].ok+=v.ok;diffs[d].tot+=v.tot;}});
+  });
+  const pctGlobal=sumTot?Math.round(sumOk/sumTot*100):0;
+  const totalPreg=days().reduce((a,t)=>a+t.preguntas.length,0);
+
+  /* agrupar por tema; cada tema ofrece práctica por nivel de dificultad */
+  const LV=[{k:1,n:'Fácil'},{k:2,n:'Medio'},{k:3,n:'Difícil'},{k:0,n:'Mixto'}];
+  const dayCards=days().length?days().map(t=>{
+    const c={1:0,2:0,3:0}; t.preguntas.forEach(q=>c[q.d||1]++);
+    const totalT=t.preguntas.length;
+
+    const btns=LV.map(L=>{
+      const n=L.k===0?totalT:c[L.k];
+      const rid=t.id+'::'+L.k, r=p[rid];
+      const dis=n===0?'disabled':'';
+      const st=r?`<span class="lv-done">✔ ${Math.round(r.score/r.total*100)}%</span>`:'';
+      return `<button class="lv lv${L.k} ${dis}" ${dis} onclick="startLevel('${esc(t.id)}',${L.k})">
+        <span class="lv-name">${L.n}</span><span class="lv-n">${n}</span>${st}</button>`;
+    }).join('');
+    const relMap={
+      transversal:{t:'Transversal · todos los cargos',c:'rel-trans'},
+      civil:{t:'Área Civil',c:'rel-civil'},
+      penal:{t:'Área Penal',c:'rel-penal'},
+      laboral:{t:'Área Laboral',c:'rel-laboral'},
+      administrativo:{t:'Área Administrativa',c:'rel-admin'},
+      institucional:{t:'Institucional',c:'rel-comp'}
+    };
+    const rb=t.rel&&relMap[t.rel]?`<span class="rel-badge ${relMap[t.rel].c}" title="${esc(t.ambito||'')}">${relMap[t.rel].t}</span>`:'';
+    return `<div class="tema-block">
+      <div class="tema-head"><span class="tnum">${esc(t.numero)}</span> ${esc(t.titulo)} <span class="tcount">· ${totalT} preguntas</span> ${rb}</div>
+      ${t.ambito?`<p class="ambito">${esc(t.ambito)}</p>`:''}
+      <div class="lv-grid">${btns}</div>
+    </div>`;
+  }).join(''):'<p class="empty">Aún no hay temas cargados. Agrega preguntas en data.js.</p>';
+
+  const areaEntries=Object.entries(areas).sort((x,y)=>(x[1].ok/x[1].tot)-(y[1].ok/y[1].tot));
+  const areaRows=areaEntries.length?areaEntries.map(([a,v])=>{
+    const pc=Math.round(v.ok/v.tot*100), weak=pc<70&&v.tot>=3;
+    return `<div class="cat-row"><div class="cat-top"><b>${esc(a)}${weak?' <span class="weak-note">· punto a mejorar</span>':''}</b><span>${v.ok}/${v.tot} · ${pc}%</span></div><div class="bar"><i class="${weak?'weak':''}" style="width:${pc}%"></i></div></div>`;
+  }).join(''):'<p class="empty">Resuelve tu primera tanda para ver el diagnóstico por áreas.</p>';
+
+  const weakList=areaEntries.filter(([a,v])=>v.tot>=3&&(v.ok/v.tot)<0.7).map(([a])=>a);
+
+  app.innerHTML=`
+    <div class="panel top">
+      <h2>Panel de avance</h2>
+      <div class="stat-grid">
+        <div class="stat"><span class="v">${days().length}</span><span class="k">Temas</span></div>
+        <div class="stat"><span class="v">${totalPreg}</span><span class="k">Preguntas</span></div>
+        <div class="stat"><span class="v">${sumTot?sumOk+'/'+sumTot:'—'}</span><span class="k">Aciertos acumulados</span></div>
+        <div class="stat"><span class="v">${sumTot?pctGlobal+'%':'—'}</span><span class="k">Desempeño global</span></div>
+      </div>
+      ${sumTot?`<div class="diff-diag"><span class="dd-lbl">Por dificultad:</span>
+        ${[[1,'Fácil'],[2,'Medio'],[3,'Difícil']].map(([k,n])=>{const v=diffs[k];const pc=v.tot?Math.round(v.ok/v.tot*100):null;const weak=pc!=null&&pc<70;return `<span class="dd-chip ${weak?'weak':''}">${n}: ${pc==null?'—':pc+'%'}</span>`;}).join('')}
+      </div>`:''}
+      ${weakList.length?`<p style="margin-top:10px"><span class="weak-note">Prioriza el repaso de:</span> ${weakList.slice(0,6).map(esc).join(' · ')}</p>`:''}
+    </div>
+    <div class="panel">
+      <h2>Practica por tema y nivel</h2>
+      <p style="margin-bottom:10px;color:var(--gris)">Cada tema se practica en tres niveles según cómo se plantea la pregunta: <b>Fácil</b> (enunciado directo), <b>Medio</b> (aplicar o integrar conceptos) y <b>Difícil</b> (casos y análisis de lo implícito), siguiendo el marco del instructivo oficial de la Rama. <b>Mixto</b> combina los tres. Cada práctica toma hasta 20 preguntas al azar.</p>
+      <div class="leyenda">
+        <p style="margin-bottom:8px">Los temas están organizados por <b>área</b>. Los <b>transversales</b> los presenta todo aspirante; los de cada especialidad, quienes se presentan a ese cargo:</p>
+        <span class="rel-badge rel-trans">Transversal · todos los cargos</span> Aptitudes, conocimientos generales y psicotécnica.
+        <span class="rel-badge rel-civil">Área Civil</span> Civil sustancial y procesal, comercial y agrario.
+        <span class="rel-badge rel-penal">Área Penal</span> Penal y proceso penal.
+        <span class="rel-badge rel-laboral">Área Laboral</span> Laboral y seguridad social.
+        <span class="rel-badge rel-admin">Área Administrativa</span> Administrativo y responsabilidad del Estado.
+        <span class="rel-badge rel-comp">Institucional</span> Formación y organización de la Rama.
+      </div>
+      ${dayCards}
+    </div>
+    <div class="panel">
+      <h2>Conocimientos por área</h2>
+      ${areaRows}
+    </div>
+    ${renderMateriales()}`;
+}
+
+/* ── Materiales de estudio ── */
+function renderMateriales(){
+  const ms=DIPLOMADO.materiales||[];
+  if(!ms.length) return '';
+  const anyUrl=ms.some(m=>m.url);
+  const drive=DIPLOMADO.driveUrl
+    ?`<p style="margin-bottom:12px"><a class="primary" style="display:inline-block;text-decoration:none;padding:10px 18px" href="${esc(DIPLOMADO.driveUrl)}" target="_blank" rel="noopener">📁 Abrir carpeta general en Google Drive</a></p>`
+    :(anyUrl
+      ?'<p style="margin-bottom:12px;color:var(--gris)">Cada módulo abre su carpeta de Google Drive. Toca «abrir carpeta ↗».</p>'
+      :'<p style="margin-bottom:12px;color:var(--gris)">Pega el enlace de tu carpeta de Drive en el campo <b>driveUrl</b> de data.js para tener aquí el botón de acceso directo.</p>');
+  const items=ms.map((m,i)=>`
+    <details style="border:1px solid var(--linea);margin-bottom:6px">
+      <summary style="cursor:pointer;padding:10px 12px;font-weight:600">${esc(m.modulo)} <span style="color:var(--gris);font-weight:400">· ${m.archivos.length} archivo${m.archivos.length===1?'':'s'}</span>${m.url?` · <a href="${esc(m.url)}" target="_blank" rel="noopener">abrir carpeta ↗</a>`:''}</summary>
+      <ul style="list-style:none;padding:4px 12px 10px">${m.archivos.map(a=>`<li style="font-size:.88rem;padding:3px 0;border-top:1px dashed var(--linea)">${esc(a)}</li>`).join('')}</ul>
+    </details>`).join('');
+  return `<div class="panel">
+    <h2>Materiales de estudio</h2>
+    ${drive}
+    ${items}
+  </div>`;
+}
+
+/* ── Quiz de un día ── */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startLevel(tid,k){
+  const t=days().find(x=>String(x.id)===String(tid)); if(!t)return;
+  let qs=(+k===0)?t.preguntas.slice():t.preguntas.filter(q=>(q.d||1)===+k);
+  if(!qs.length)return;
+  qs=shuffle(qs.slice()).slice(0,20);
+  const nombre={1:'Fácil',2:'Medio',3:'Difícil',0:'Mixto'}[+k];
+  currentDay={id:t.id+'::'+k, numero:t.numero, titulo:t.titulo+' · '+nombre, temaTit:t.titulo, nivel:nombre, preguntas:qs};
+  idx=0;score=0;results=[];areaTally={};diffTally={1:{ok:0,tot:0},2:{ok:0,tot:0},3:{ok:0,tot:0}};answered=false;
+  renderQ();window.scrollTo({top:0});
+}
+
+function startDay(id){
+  currentDay=sections().find(d=>String(d.id)===String(id));
+  if(!currentDay)return;
+  idx=0;score=0;results=[];areaTally={};answered=false;
+  renderQ();window.scrollTo({top:0});
+}
+
+function renderQ(){
+  answered=false;
+  const qs=currentDay.preguntas, q=qs[idx];
+  bar.style.width=((idx)/qs.length*100)+'%';
+  let bodyHtml='';
+  if(q.t===1){bodyHtml=`<p class="q-text">${esc(q.q)}</p>`}
+  else if(q.t===2){bodyHtml=`<p class="q-text">${esc(q.q)}</p><ol class="statements">${q.s.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`}
+  else{bodyHtml=`<div class="ar-block"><span class="lbl">Afirmación</span><p class="claim">${esc(q.af)}</p><p class="porque">PORQUE</p><span class="lbl">Razón</span><p class="claim">${esc(q.rz)}</p></div>`}
+  const opts=optionSet(q);
+  app.innerHTML=`
+   <div class="quizwrap">
+    <div class="folio">
+      <div class="folio-head">
+        <div class="chips">
+          <span class="chip tipo">${esc(tipoName[q.t])}</span>
+          <span class="chip nivel n${q.d||1}">${({1:'Fácil',2:'Medio',3:'Difícil'})[q.d||1]}</span>
+          <span class="chip">${esc(q.c)}</span>
+        </div>
+        <span class="folio-num">${esc(currentDay.numero)} · ${esc(currentDay.titulo)} · Pregunta <b>${idx+1}</b> / ${qs.length}</span>
+      </div>
+      <p class="howto">${esc(HOWTO[q.t])}</p>
+      ${bodyHtml}
+      <div class="opts">
+        ${opts.map((o,i)=>`<button class="opt" data-i="${i}" onclick="answer(${i})"><span class="letter">${letters[i]}</span>${esc(o)}</button>`).join('')}
+      </div>
+      <div id="fb"></div>
+      <div class="nav-row">
+        <span class="score-live">Aciertos: ${score} / ${idx}</span>
+        <span id="nextholder"></span>
+      </div>
+    </div>
+   </div>`;
+}
+
+function answer(i){
+  if(answered)return;answered=true;
+  const qs=currentDay.preguntas, q=qs[idx], ok=i===q.a;
+  if(ok)score++;
+  results.push({i:idx,ok});
+  areaTally[q.c]=areaTally[q.c]||{ok:0,tot:0};
+  areaTally[q.c].tot++; if(ok)areaTally[q.c].ok++;
+  const dk=q.d||1; diffTally[dk]=diffTally[dk]||{ok:0,tot:0}; diffTally[dk].tot++; if(ok)diffTally[dk].ok++;
+  document.querySelectorAll('button.opt').forEach(btn=>{
+    const bi=+btn.dataset.i;btn.disabled=true;
+    if(bi===q.a)btn.classList.add('correct');
+    else if(bi===i)btn.classList.add('wrong');
+    else btn.classList.add('dim');
+  });
+  document.getElementById('fb').innerHTML=`
+    <div class="feedback ${ok?'good':'bad'}">
+      <span class="verdict">${ok?'Respuesta correcta: '+letters[q.a]:'Respuesta incorrecta — la clave es la '+letters[q.a]}</span>
+      <span class="area-eval">Área evaluada: <b>${esc(q.c)}</b> · ${ok?'sumas acierto':'punto a reforzar'} aquí</span>
+      <b>Justificación:</b> ${esc(q.e)}
+      <span class="basis">Fundamento: ${esc(q.b)}</span>
+    </div>`;
+  document.getElementById('nextholder').innerHTML=
+    `<button class="primary" onclick="next()">${idx===qs.length-1?'Cerrar tanda':'Siguiente'}</button>`;
+  document.querySelector('.score-live').textContent=`Aciertos: ${score} / ${idx+1}`;
+}
+
+function next(){
+  idx++;
+  if(idx<currentDay.preguntas.length){renderQ();window.scrollTo({top:0,behavior:'smooth'})}
+  else renderEnd();
+}
+
+function renderEnd(){
+  bar.style.width='100%';
+  const qs=currentDay.preguntas, pct=Math.round(score/qs.length*100);
+  saveDayResult(currentDay.id,{score,total:qs.length,byArea:areaTally,byDiff:diffTally,nivel:currentDay.nivel||'',ts:Date.now()});
+  let verdict;
+  if(pct>=90)verdict='Sobresaliente: los conocimientos de esta sesión quedaron consolidados.';
+  else if(pct>=70)verdict='Alto: revisa las justificaciones de las falladas antes de la próxima sesión.';
+  else if(pct>=55)verdict='Medio: vuelve al material del docente sobre los puntos marcados y repite la tanda.';
+  else verdict='Punto a mejorar: dedica una sesión de repaso al material de este día.';
+  const cats=[...new Set(qs.map(x=>x.c))];
+  const catRows=cats.map(c=>{
+    const v=areaTally[c]||{ok:0,tot:0};
+    const p=v.tot?Math.round(v.ok/v.tot*100):0, weak=p<70;
+    return `<div class="cat-row"><div class="cat-top"><b>${esc(c)}</b><span>${v.ok}/${v.tot} · ${p}%</span></div><div class="bar"><i class="${weak?'weak':''}" style="width:${p}%"></i></div></div>`;
+  }).join('');
+  const wrong=results.filter(r=>!r.ok);
+  const review=wrong.length?`
+    <div class="review"><h3>Para repaso con el material del docente (${wrong.length})</h3>
+    ${wrong.map(r=>{const q=qs[r.i];const opts=optionSet(q);const head=q.t===3?q.af:q.q;
+      return `<div class="review-item"><div class="rq">P${r.i+1} (${tipoName[q.t].split(' ·')[0]}) · ${esc(head)}</div><div class="ra">Clave (${letters[q.a]}): ${esc(opts[q.a])} — <i>${esc(q.b)}</i></div></div>`}).join('')}
+    </div>`:'';
+  app.innerHTML=`
+   <div class="quizwrap">
+    <div class="acta">
+      <h2>Acta · ${esc(currentDay.numero)+' · '+esc(currentDay.titulo)}</h2>
+      <p class="acta-sub">${esc(currentDay.temaTit||'')}</p>
+      <div class="seal"><span class="pct">${pct}%</span><span class="lbl">${score} de ${qs.length}<br>aciertos</span></div>
+      <p class="verdict-line">${esc(verdict)}</p>
+      <h3 class="split-title">Desempeño por componente</h3>
+      ${catRows}
+      ${review}
+      <div class="center">
+        <button class="primary" onclick="renderDashboard();window.scrollTo({top:0})">Volver al panel</button>
+        <button class="ghost" onclick="${String(currentDay.id).includes('::')?`startLevel('${esc(String(currentDay.id).split('::')[0])}',${esc(String(currentDay.id).split('::')[1])})`:`startDay('${esc(currentDay.id)}')`}">Otra tanda de este nivel</button>
+      </div>
+    </div>
+   </div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+renderDashboard();
+</script>
+</body>
+</html>
